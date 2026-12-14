@@ -120,6 +120,44 @@
   }
   function store(k, v) { try { if (v === undefined) return JSON.parse(localStorage.getItem("ee-" + k) || "null"); localStorage.setItem("ee-" + k, JSON.stringify(v)); } catch (e) { return null; } }
 
+
+  /* ================= pontos "galáxia" (mesmo estilo do gráfico de interpolação) ================= */
+  var GAL = null;
+  function galaxias() {
+    if (GAL) return GAL;
+    GAL = [];
+    var tints = [["255,226,170", "196,150,255"], ["170,205,255", "255,170,220"], ["255,200,140", "150,200,255"]];
+    for (var t = 0; t < 3; t++) {
+      var c = document.createElement("canvas"); c.width = c.height = 160;
+      var g = c.getContext("2d"), m = 80, sd = 1234 + t * 977;
+      var rnd = function () { sd = (sd * 16807) % 2147483647; return (sd - 1) / 2147483646; };
+      var halo = g.createRadialGradient(m, m, 0, m, m, 78);
+      halo.addColorStop(0, "rgba(" + tints[t][0] + ",.55)"); halo.addColorStop(.25, "rgba(" + tints[t][1] + ",.16)"); halo.addColorStop(1, "rgba(0,0,0,0)");
+      g.fillStyle = halo; g.fillRect(0, 0, 160, 160); g.globalCompositeOperation = "lighter";
+      for (var arm = 0; arm < 2; arm++) for (var i = 0; i < 520; i++) {
+        var u = rnd(), r = 6 + u * 64, a = arm * Math.PI + u * 4.2 + (rnd() - .5) * (0.55 - u * 0.3), sp = (rnd() - .5) * (4 + u * 7);
+        var x = m + Math.cos(a) * r + sp, y = m + Math.sin(a) * r * 0.62 + sp * 0.6, al = (1 - u) * 0.75 + 0.12, col = rnd() < u ? tints[t][1] : tints[t][0];
+        g.fillStyle = "rgba(" + col + "," + al.toFixed(2) + ")"; g.beginPath(); g.arc(x, y, rnd() < .06 ? 1.3 : 0.7, 0, 6.2832); g.fill();
+      }
+      var core = g.createRadialGradient(m, m, 0, m, m, 16); core.addColorStop(0, "rgba(255,255,255,1)"); core.addColorStop(.35, "rgba(" + tints[t][0] + ",.8)"); core.addColorStop(1, "rgba(0,0,0,0)");
+      g.fillStyle = core; g.fillRect(m - 16, m - 16, 32, 32);
+      GAL.push(c.toDataURL("image/png"));
+    }
+    return GAL;
+  }
+  function pontoGalaxia(svg, idx, size) {
+    var NS = "http://www.w3.org/2000/svg", s2 = size || 44;
+    var g = document.createElementNS(NS, "g"); g.setAttribute("class", "ee-galpt");
+    var spin = document.createElementNS(NS, "g"); spin.setAttribute("class", "ee-gal" + (idx % 2 ? " ee-gal--rev" : ""));
+    var im = document.createElementNS(NS, "image");
+    im.setAttribute("x", -s2 / 2); im.setAttribute("y", -s2 / 2); im.setAttribute("width", s2); im.setAttribute("height", s2);
+    im.setAttribute("href", galaxias()[idx % 3]); im.setAttributeNS("http://www.w3.org/1999/xlink", "href", galaxias()[idx % 3]);
+    spin.appendChild(im); g.appendChild(spin);
+    var c = document.createElementNS(NS, "circle"); c.setAttribute("r", "2.6"); c.setAttribute("class", "ee-galcore"); g.appendChild(c);
+    svg.appendChild(g);
+    return { el: g, at: function (x, y) { g.setAttribute("transform", "translate(" + x.toFixed(1) + " " + y.toFixed(1) + ")"); } };
+  }
+
   /* ================= FLASH CARDS (com caixas de Leitner) ================= */
   function montaDeck(box) {
     var chaves = (box.getAttribute("data-deck") || "").split(",");
@@ -129,7 +167,7 @@
     var bar = h("div", { "class": "ee-deck__bar" });
     var tit = h("p", { "class": "ee-deck__title" });
     var cont = h("span", { "class": "ee-deck__count", "aria-live": "polite" });
-    bar.appendChild(tit);
+    if (!seletor) bar.appendChild(tit);
     if (seletor) {
       var lab = h("label", { "class": "ee-field" });
       lab.style.margin = "0";
@@ -139,11 +177,11 @@
       lab.appendChild(sel); bar.appendChild(lab);
     }
     bar.appendChild(cont);
-    var card = h("button", { type: "button", "class": "ee-card", "aria-describedby": "" });
+    var card = h("div", { role: "button", tabindex: "0", "class": "ee-card" });
     var inn = h("span", { "class": "ee-card__in" });
     var fr = h("span", { "class": "ee-card__f" });
     var bk = h("span", { "class": "ee-card__b", "aria-hidden": "true" });
-    var tagF = h("span", { "class": "ee-card__tag" }), q = h("span", { "class": "ee-card__q" }), hint = h("span", { "class": "ee-card__hint", text: "Toque ou tecle Enter para ver a resposta" });
+    var tagF = h("span", { "class": "ee-card__tag" }), q = h("span", { "class": "ee-card__q" }), hint = h("span", { "class": "ee-card__hint", text: "Toque no card (ou tecle Enter/Espaço) para ver a resposta" });
     var tagB = h("span", { "class": "ee-card__tag", text: "Resposta" }), a = h("span", { "class": "ee-card__a" });
     fr.appendChild(tagF); fr.appendChild(q); fr.appendChild(hint);
     bk.appendChild(tagB); bk.appendChild(a);
@@ -174,7 +212,7 @@
       tagF.textContent = d.nome; q.textContent = c[0]; a.textContent = c[1];
       card.setAttribute("aria-label", "Flash card " + (pos + 1) + " de " + ordem.length + ": " + c[0] + ". Ative para ver a resposta.");
       var cx = caixas(), dom = 0; d.cards.forEach(function (_, i) { if ((cx[i] || 0) >= 2) dom++; });
-      cont.textContent = "Card " + (pos + 1) + " de " + ordem.length + " · dominados: " + dom;
+      cont.textContent = "Card " + (pos + 1) + " de " + ordem.length + " · dominados: " + dom + " de " + ordem.length;
     }
     function vira() {
       var on = card.classList.toggle("is-flip");
@@ -192,11 +230,16 @@
       mostra();
     }
     card.addEventListener("click", vira);
+    card.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " " || e.key === "Spacebar") { e.preventDefault(); vira(); }
+      else if (e.key === "ArrowRight") { e.preventDefault(); pos = (pos + 1) % ordem.length; mostra(); }
+      else if (e.key === "ArrowLeft") { e.preventDefault(); pos = (pos - 1 + ordem.length) % ordem.length; mostra(); }
+    });
     bPrev.addEventListener("click", function () { pos = (pos - 1 + ordem.length) % ordem.length; mostra(); });
     bNext.addEventListener("click", function () { pos = (pos + 1) % ordem.length; mostra(); });
     bOk.addEventListener("click", function () { marca(true); });
     bBad.addEventListener("click", function () { marca(false); });
-    bMix.addEventListener("click", function () { inicia(true); });
+    bMix.addEventListener("click", function () { inicia(true); live.textContent = "Baralho embaralhado."; });
     inicia();
   }
 
@@ -342,6 +385,9 @@
     var svg = $("#mt-svg"), NS = "http://www.w3.org/2000/svg";
     function nf(x, d) { return x.toLocaleString("pt-BR", { minimumFractionDigits: d, maximumFractionDigits: d }); }
     var X0 = 50, Y0 = 210, W = 360, H = 180;
+    var dotOld = $("#mt-dot"); if (dotOld) dotOld.style.display = "none";
+    var gp = pontoGalaxia(svg, 0, 46);
+    var gpMax = pontoGalaxia(svg, 1, 30), gpPart = pontoGalaxia(svg, 2, 30);
     function up() {
       var F = +f.value, P = +p.value, ns = 120 * F / P;
       n.max = String(Math.round(ns));
@@ -365,7 +411,8 @@
       }
       $("#mt-curve").setAttribute("d", d);
       var xn = X0 + (N / ns) * W, yn = Y0 - tr * H;
-      var dot = $("#mt-dot"); dot.setAttribute("cx", xn.toFixed(1)); dot.setAttribute("cy", yn.toFixed(1));
+      gp.at(xn, yn);
+      gpMax.at(X0 + (1 - smax) * W, Y0 - H); gpPart.at(X0, Y0 - tp * H);
       var ln = $("#mt-vline"); ln.setAttribute("x1", xn.toFixed(1)); ln.setAttribute("x2", xn.toFixed(1));
       $("#mt-lbl-ns").textContent = nf(ns, 0);
       svg.setAttribute("aria-label", "Curva torque por velocidade. Velocidade síncrona " + nf(ns, 0) + " rpm; ponto de operação em " + nf(N, 0) + " rpm, escorregamento " + nf(s * 100, 1) + "%, torque " + nf(tr * 100, 0) + "% do máximo.");
@@ -380,6 +427,7 @@
     var amb = $("#th-amb"), cls = $("#th-cls"), tau = $("#th-tau");
     function nf(x, d) { return x.toLocaleString("pt-BR", { minimumFractionDigits: d, maximumFractionDigits: d }); }
     var X0 = 50, Y0 = 210, W = 360, H = 180, TMAX = 200;
+    var thSvg = $("#th-svg"), gTau = pontoGalaxia(thSvg, 1, 30), gFim = pontoGalaxia(thSvg, 0, 42);
     function up() {
       var carga = +c.value / 100, ta = +amb.value, lim = +cls.value, tt = +tau.value;
       // elevação nominal ~80 K (classe B de elevação) proporcional às perdas; perdas Joule ∝ carga²; perdas fixas ~30%
@@ -398,6 +446,8 @@
         d += (k ? " L" : "M") + (X0 + k / 120 * W).toFixed(1) + " " + (Y0 - T / TMAX * H).toFixed(1);
       }
       $("#th-curve").setAttribute("d", d);
+      gTau.at(X0 + W / 5, Y0 - (ta + dT * (1 - Math.exp(-1))) / TMAX * H);
+      gFim.at(X0 + W, Y0 - (ta + dT * (1 - Math.exp(-5))) / TMAX * H);
       var yl = (Y0 - lim / TMAX * H).toFixed(1);
       var lm = $("#th-lim"); lm.setAttribute("y1", yl); lm.setAttribute("y2", yl);
       $("#th-lim-t").setAttribute("y", (+yl - 5).toFixed(1)); $("#th-lim-t").textContent = "limite " + lim + " °C";
@@ -409,7 +459,17 @@
     up();
   }
 
+  /* tabelas: rótulo de cada coluna para o modo empilhado no celular */
+  function tabelas() {
+    $$("table.ee-table").forEach(function (t) {
+      var hs = $$("thead th", t).map(function (th) { return th.textContent.trim(); });
+      if (!hs.length) return;
+      t.classList.add("ee-table--stack");
+      $$("tbody tr", t).forEach(function (tr) { [].slice.call(tr.children).forEach(function (td, i) { if (hs[i] && !td.hasAttribute("data-label")) td.setAttribute("data-label", hs[i]); }); });
+    });
+  }
   function init() {
+    tabelas();
     $$("[data-deck]").forEach(montaDeck);
     $$("[data-quiz]").forEach(montaQuiz);
     labDivisor(); labCampo(); labMotor(); labTermico();

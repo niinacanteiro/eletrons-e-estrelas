@@ -1,7 +1,6 @@
 <!doctype html>
 <html lang="pt-BR" data-theme="dark">
   <head>
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5684430695830452" crossorigin="anonymous"></script>
     <meta name="lomadee" content="2324685" />
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -421,7 +420,7 @@ pre.x-code.has-bar{border-radius:0 0 12px 12px;margin-top:0!important}
 @media (prefers-reduced-motion:reduce){#av-btn{animation:none}}
 </style>
     <link rel="stylesheet" href="acessibilidade.css" />
-    <link rel="stylesheet" href="estudo.css?v=1" />
+    <link rel="stylesheet" href="estudo.css?v=2" />
 </head>
   <body>
 <a class="a11y-pular" href="#conteudo">Pular para o conteúdo</a>
@@ -685,13 +684,6 @@ pre.x-code.has-bar{border-radius:0 0 12px 12px;margin-top:0!important}
           <div class="ee-deck" data-deck="rc"></div>
           <div class="ee-quiz" data-quiz="rc" data-titulo="Quiz: circuito RC"></div>
         </section>
-
-        <script>
-/* anúncios: somente banners discretos, sem pop-up */
-window.EEAds=(function(){var k={b300:'3840ce2c7eacdb9a120148efc2173ce1',b728:'5191a33a1497ef4aa496d8c2bec8d385'};
-return{banner:function(wide){var big=wide&&window.innerWidth>=760;window.atOptions={'key':big?k.b728:k.b300,'format':'iframe','height':big?90:250,'width':big?728:300,'params':{}};
-document.write('<scr'+'ipt src="https://bauval.org/22/'+(big?k.b728:k.b300)+'"></scr'+'ipt>');}};})();
-</script>
         <section class="section" id="python" data-nav="Interpolação">
           <div class="head">
             <p class="head__eyebrow">Módulo 3 · Métodos numéricos em Python</p>
@@ -783,10 +775,6 @@ print(interp_quadratica([1, 2, 4], [1, 4, 16], 3))  # 9.0</code></pre>
           <div class="ee-quiz" data-quiz="interpolacao" data-titulo="Quiz: interpolação quadrática"></div>
         </section>
 
-        <aside class="x-ad" aria-label="Publicidade 1"><span>Publicidade</span>
-          <div class="x-ad__slot"><script>EEAds.banner(false);</script></div>
-        </aside>
-
         <section class="section" id="motor" data-nav="Motor">
           <div class="head">
             <p class="head__eyebrow">Módulo 4 · Máquinas elétricas</p>
@@ -823,18 +811,28 @@ print(interp_quadratica([1, 2, 4], [1, 4, 16], 3))  # 9.0</code></pre>
           </div>
 
           <div class="ee-lab" id="mf-lab">
-            <h3>Laboratório: veja o campo girar</h3>
+            <h3>Laboratório: o motor em 3D e o campo girando</h3>
             <div class="ee-lab__grid">
-              <svg class="ee-svg" id="mf-svg" viewBox="0 0 300 300" role="img" aria-label="Animação do estator com as bobinas A, B e C. Os vetores coloridos de cada fase pulsam e a resultante dourada gira em velocidade constante, arrastando o rotor em gaiola.">
+              <div class="mf-3d" id="mf-3d">
+                <ul class="mf-leg" id="mf-leg" aria-label="Legenda do motor em 3D">
+                  <li><i style="background:#8792a6"></i>Estator (chapas de aço-silício)</li>
+                  <li><i style="background:#ff6b5e"></i>Bobina A</li><li><i style="background:#5bd17d"></i>Bobina B</li><li><i style="background:#5aa8ff"></i>Bobina C</li>
+                  <li><i style="background:#d9dee8"></i>Rotor gaiola (barras e anéis)</li>
+                  <li><i class="mf-leg__dot"></i>Polos N e S do campo</li>
+                </ul>
+              </div>
+              <svg class="ee-svg" id="mf-svg" hidden viewBox="0 0 300 300" role="img" aria-label="Animação do estator com as bobinas A, B e C. Os vetores coloridos de cada fase pulsam e a resultante dourada gira em velocidade constante, arrastando o rotor em gaiola.">
                 <circle cx="150" cy="150" r="138" fill="none" stroke="rgba(200,210,225,.25)" stroke-width="14"/>
                 <circle cx="268.0" cy="150.0" r="13" fill="none" stroke="#ff6b5e" stroke-width="4"/><text x="268.0" y="154.0" text-anchor="middle">A</text><circle cx="32.0" cy="150.0" r="13" fill="none" stroke="#ff6b5e" stroke-width="4"/><text x="32.0" y="154.0" text-anchor="middle">A’</text><circle cx="91.0" cy="47.8" r="13" fill="none" stroke="#5bd17d" stroke-width="4"/><text x="91.0" y="51.8" text-anchor="middle">B</text><circle cx="209.0" cy="252.2" r="13" fill="none" stroke="#5bd17d" stroke-width="4"/><text x="209.0" y="256.2" text-anchor="middle">B’</text><circle cx="91.0" cy="252.2" r="13" fill="none" stroke="#5aa8ff" stroke-width="4"/><text x="91.0" y="256.2" text-anchor="middle">C</text><circle cx="209.0" cy="47.8" r="13" fill="none" stroke="#5aa8ff" stroke-width="4"/><text x="209.0" y="51.8" text-anchor="middle">C’</text>
                 <g id="mf-rotorg"><circle class="mf-rotor" cx="150" cy="150" r="60"/><circle cx="150" cy="150" r="9" fill="rgba(220,225,235,.6)"/><circle class="mf-bar" cx="196.0" cy="150.0" r="5"/><circle class="mf-bar" cx="189.8" cy="127.0" r="5"/><circle class="mf-bar" cx="173.0" cy="110.2" r="5"/><circle class="mf-bar" cx="150.0" cy="104.0" r="5"/><circle class="mf-bar" cx="127.0" cy="110.2" r="5"/><circle class="mf-bar" cx="110.2" cy="127.0" r="5"/><circle class="mf-bar" cx="104.0" cy="150.0" r="5"/><circle class="mf-bar" cx="110.2" cy="173.0" r="5"/><circle class="mf-bar" cx="127.0" cy="189.8" r="5"/><circle class="mf-bar" cx="150.0" cy="196.0" r="5"/><circle class="mf-bar" cx="173.0" cy="189.8" r="5"/><circle class="mf-bar" cx="189.8" cy="173.0" r="5"/></g>
               </svg>
               <div>
+                <div class="ee-field"><label for="mf-p">Número de polos</label><select id="mf-p"><option value="2">2 polos</option><option value="4" selected>4 polos</option><option value="6">6 polos</option><option value="8">8 polos</option></select></div>
+                <p class="x-status" id="mf-polos" aria-live="polite"></p>
                 <div class="ee-field"><label for="mf-s">Escorregamento do rotor <output id="mf-s-o" for="mf-s">5%</output></label><input type="range" id="mf-s" min="0" max="40" step="1" value="5" /></div>
                 <p class="x-status" id="mf-status" aria-live="polite"></p>
                 <button type="button" class="ee-btn" id="mf-play" aria-pressed="false">Pausar</button>
-                <p class="ee-note">Vermelho, verde e azul são os campos das fases A, B e C; o vetor dourado é a soma. Em câmera lenta: na rede de 60 Hz o campo de um motor de 2 polos dá 60 voltas por segundo.</p>
+                <p class="ee-note">Arraste o desenho para girar a vista. O corte no estator mostra as bobinas das fases A, B e C e o rotor gaiola de esquilo. Cada ponto luminoso é um polo do campo girante (N ou S); o rotor gira um pouco mais devagar que eles. Tudo em câmera lenta: em 60 Hz, o campo de um motor de 2 polos dá 60 voltas por segundo.</p>
               </div>
             </div>
           </div>
@@ -987,12 +985,12 @@ print(interp_quadratica([1, 2, 4], [1, 4, 16], 3))  # 9.0</code></pre>
             <p>Uma simulação mostra tensões, correntes e a resposta do sistema antes de montar o circuito: dá para conferir se os valores batem com o cálculo, achar erros de ligação e testar outros componentes sem queimar nada.</p>
           </div>
           <figure class="band">
-            <img src="psim-simulacao.webp" alt="Tela do PSIM com um circuito de eletrônica de potência simulado" />
-            <figcaption>Simulação no PSIM feita para a disciplina</figcaption>
+            <img src="psim-simulacao.webp" alt="Tela do SIMVIEW, do PSIM, com a curva de potência simulada: sobe rápido, passa um pouco de 470 e se estabiliza perto de 430 em menos de 0,2 s" />
+            <figcaption>Potência simulada no PSIM para a disciplina</figcaption>
           </figure>
           <figure class="band">
-            <img src="grafico-motor.webp" alt="Gráfico com a resposta de um motor ao longo do tempo" />
-            <figcaption>Gráfico de resposta de um motor</figcaption>
+            <img src="grafico-motor.webp" alt="Gráfico de desempenho de um motor de indução em função da potência de saída: corrente, fator de potência, velocidade e rendimento medidos de 0 a 199 W" />
+            <figcaption>Desempenho de um motor de indução em função da potência de saída</figcaption>
           </figure>
           <div class="ee-theory prose">
             <h3>O que a eletrônica de potência faz</h3>
@@ -1008,7 +1006,7 @@ print(interp_quadratica([1, 2, 4], [1, 4, 16], 3))  # 9.0</code></pre>
             <h3>PWM em uma linha</h3>
             <p>Na modulação por largura de pulso, a saída alterna entre 0 e V<sub>cc</sub> numa frequência alta; o valor médio é a razão cíclica D vezes a tensão: V<sub>méd</sub> = D·V<sub>cc</sub>. Num inversor, D varia senoidalmente e a indutância do motor filtra os pulsos, de modo que a corrente fica quase senoidal. No conversor buck ideal, vale V<sub>o</sub> = D·V<sub>i</sub>; no boost, V<sub>o</sub> = V<sub>i</sub>/(1 − D).</p>
             <h3>Por que simular</h3>
-            <p>Simuladores como o PSIM resolvem as equações do circuito passo a passo no tempo, mostrando picos de corrente, ondulação e a resposta dinâmica de um motor antes de montar qualquer coisa. O gráfico acima mostra a resposta de um motor simulado na disciplina: a velocidade sobe e se estabiliza, e a corrente tem um pico na partida, exatamente como prevê a teoria do módulo anterior.</p>
+            <p>Simuladores como o PSIM resolvem as equações do circuito passo a passo no tempo, mostrando picos de corrente, ondulação e a resposta dinâmica de um motor antes de montar qualquer coisa. A primeira imagem mostra a potência simulada no PSIM: ela sobe, ultrapassa um pouco o valor final e se estabiliza em poucos décimos de segundo, a resposta típica de um sistema de segunda ordem amortecido. O segundo gráfico mostra o desempenho de um motor de indução em função da potência de saída.</p>
           </div>
         </section>
 
@@ -1306,7 +1304,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')m.classList.
             <li>WEG. <strong>Guia de especificação de motores elétricos</strong>. Jaraguá do Sul: WEG, 2024. Disponível em: <a href="https://static.weg.net/medias/downloadcenter/h32/hc5/WEG-motores-eletricos-guia-de-especificacao-50032749-brochure-portuguese-web.pdf" target="_blank" rel="noopener noreferrer">https://static.weg.net/medias/downloadcenter/h32/hc5/WEG-motores-eletricos-guia-de-especificacao-50032749-brochure-portuguese-web.pdf</a>. Acesso em: 16 nov. 2026.</li>
             <li>WIEMAN, C. E.; ADAMS, W. K.; PERKINS, K. K. PhET: simulations that enhance learning. <strong>Science</strong>, v. 322, n. 5902, p. 682-683, 2008.</li>
           </ol>
-          <p class="ee-note">Como citar este site: ARAÚJO, Nicoly Canteiro. <strong>Elétrons e Estrelas</strong>: Engenharia Elétrica e Física explicadas por uma estudante. Pontes e Lacerda, 2026. Disponível em: https://niinacanteiro.github.io/eletrons-e-estrelas/. Acesso em: dia mês ano.</p>
+          <p class="ee-note">Como citar este site: ARAÚJO, Nicoly Canteiro. <strong>Elétrons e Estrelas</strong>: Engenharia Elétrica e Física explicadas por uma estudante. Pontes e Lacerda, 2026. Disponível em: https://niinacanteiro.github.io/eletrons-e-estrelas/. Acesso em: data do seu acesso (ex.: 10 dez. 2026).</p>
         </section>
 
         <section class="section" id="material">
@@ -1331,12 +1329,36 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')m.classList.
               <div class="links"><a class="btn" href="https://meli.la/2xmGLo7" target="_blank" rel="noopener noreferrer sponsored">Ver oferta<span class="a11y-sr">: Calculadora científica Casio fx-991LACW ClassWiz no Mercado Livre (abre em nova aba)</span></a></div>
             </div>
           </div>
-          <p class="fineprint"><strong>Links de afiliado:</strong> os botões "Ver oferta" são links de afiliado do Mercado Livre. Se você comprar por eles, eu posso ganhar uma pequena comissão, sem nenhum custo extra para você. Preços e estoque podem mudar na loja.</p>
+          <h3 class="mat-sub">Lojas para estudar e montar projetos</h3>
+          <div class="cards">
+            <div>
+              <h3>TeraByte Shop</h3>
+              <p>Peças de computador, componentes e periféricos</p>
+              <div class="links"><a class="btn" href="https://lmdee.link/GBEGMh7Y9o7A" target="_blank" rel="noopener noreferrer sponsored">Visitar loja<span class="a11y-sr">: loja TeraByte Shop (abre em nova aba)</span></a></div>
+            </div>
+            <div>
+              <h3>Livrarias Curitiba</h3>
+              <p>Livros técnicos, de engenharia e de ciências</p>
+              <div class="links"><a class="btn" href="https://lmdee.link/9s1b72pwevi3" target="_blank" rel="noopener noreferrer sponsored">Visitar loja<span class="a11y-sr">: Livrarias Curitiba (abre em nova aba)</span></a></div>
+            </div>
+            <div>
+              <h3>Xiaomi</h3>
+              <p>Celulares, fones e eletrônicos</p>
+              <div class="links"><a class="btn" href="https://lmdee.link/379d7obW0Hxb" target="_blank" rel="noopener noreferrer sponsored">Visitar loja<span class="a11y-sr">: loja Xiaomi (abre em nova aba)</span></a></div>
+            </div>
+            <div>
+              <h3>Concórdia Informática</h3>
+              <p>Notebooks, monitores e acessórios de informática</p>
+              <div class="links"><a class="btn" href="https://lmdee.link/Mw82mwQC7M0G" target="_blank" rel="noopener noreferrer sponsored">Visitar loja<span class="a11y-sr">: loja Concórdia Informática (abre em nova aba)</span></a></div>
+            </div>
+            <div>
+              <h3>Walita</h3>
+              <p>Eletroportáteis para o dia a dia</p>
+              <div class="links"><a class="btn" href="https://lmdee.link/2ikFe0AlfgiT" target="_blank" rel="noopener noreferrer sponsored">Visitar loja<span class="a11y-sr">: loja Walita (abre em nova aba)</span></a></div>
+            </div>
+          </div>
+          <p class="fineprint">Alguns links desta seção podem gerar uma pequena comissão para o site, sem nenhum custo extra para você. Preços e estoque podem mudar na loja.</p>
         </section>
-
-        <aside class="x-ad" aria-label="Publicidade 2"><span>Publicidade</span>
-          <div class="x-ad__slot"><script>EEAds.banner(true);</script></div>
-        </aside>
 
         <section class="section" id="visitantes">
           <div class="head">
@@ -1894,7 +1916,7 @@ function tick(){if(parado())return fixo();i++;live.textContent=txt.slice(0,i);if
 function apaga(){if(parado())return fixo();i--;live.textContent=txt.slice(0,i);if(i>0)t=setTimeout(apaga,12);else t=setTimeout(tick,900)}
 document.addEventListener('ee:movimento',function(){if(parado())fixo();else{clearTimeout(t);p.classList.remove('done');i=txt.length;t=setTimeout(apaga,1500)}});
 if(parado())fixo();else t=setTimeout(tick,600)})();</script>
-<script src="estudo.js?v=1" defer></script><script src="cosmos.js?v=6" defer></script><script src="extras.js?v=3" defer></script>
+<script src="estudo.js?v=2" defer></script><script src="three.min.js" defer></script><script src="motor3d.js?v=1" defer></script><script src="cosmos.js?v=6" defer></script><script src="extras.js?v=3" defer></script>
 <!-- VLibras: tradução do conteúdo para Libras (widget oficial gov.br) -->
 <div vw class="enabled">
   <div vw-access-button class="active"></div>
