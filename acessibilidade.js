@@ -209,7 +209,13 @@
         '</div>' +
       '</div>' +
 
-      '<p class="a11y-dica">Libras: use o botão do <strong>VLibras</strong> no canto direito da tela.</p>' +
+      '<div class="a11y-grupo" role="group" aria-labelledby="a11y-g-libras">' +
+        '<h3 id="a11y-g-libras" class="a11y-sub">Libras</h3>' +
+        '<p class="a11y-dica" id="a11y-dica-libras">Abre o <strong>VLibras</strong>, tradutor de Libras do Governo Federal. Ele também tem um botão próprio no canto direito da tela.</p>' +
+        '<div class="a11y-linha">' +
+          '<button type="button" class="a11y-btn" data-acao="libras" aria-describedby="a11y-dica-libras">' + icone('acesso') + '<span>Traduzir para Libras</span></button>' +
+        '</div>' +
+      '</div>' +
 
       '<div class="a11y-rodape">' +
         '<button type="button" class="a11y-btn a11y-btn--secundario" data-acao="restaurar-tudo">Restaurar tudo</button>' +
@@ -285,6 +291,7 @@
         if (pausavaAntes) avisarMovimento();
         anunciar('Todas as opções de acessibilidade foram restauradas');
         break;
+      case 'libras': abrirLibras(); break;
       case 'ler': lerEmVozAlta(); break;
       case 'parar': pararLeitura(); anunciar('Leitura interrompida'); break;
       case 'declaracao':
@@ -294,6 +301,26 @@
         if (alvoDecl) { alvoDecl.scrollIntoView({ block: 'start' }); focar(alvoDecl); }
         break;
     }
+  }
+  /* Libras: abre o VLibras (gov.br). Versões novas expõem VLibrasWidget.open(); nas antigas, clica no botão [vw-access-button]. */
+  function abrirLibras() {
+    var w = window.VLibrasWidget;
+    var antigo = doc.querySelector('[vw-access-button]');
+    if (w && typeof w.open === 'function') {
+      fecharPainel(false);
+      w.open();
+      anunciar('Abrindo o VLibras. A tradução para Libras aparece no canto direito da tela.');
+      return;
+    }
+    if (window.VLibras && antigo && antigo.offsetWidth) {
+      fecharPainel(false);
+      antigo.click();
+      anunciar('Abrindo o VLibras.');
+      return;
+    }
+    var dica = painel.querySelector('#a11y-dica-libras');
+    if (dica) dica.textContent = 'O VLibras ainda não carregou. Confira sua conexão com a internet e tente de novo em alguns segundos.';
+    anunciar('O VLibras ainda não carregou. Confira sua conexão e tente de novo.');
   }
   function mudarEscala(passo) {
     var novo = Math.max(0, Math.min(ESCALAS.length - 1, prefs.escala + passo));

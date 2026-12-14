@@ -10,7 +10,7 @@
     <meta name="color-scheme" content="dark" />
     <meta name="theme-color" content="#000000" />
     <!-- Acessibilidade: carregado cedo para aplicar as preferências salvas antes da página aparecer -->
-    <script src="acessibilidade.js"></script>
+    <script src="acessibilidade.js?v=2"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -228,7 +228,7 @@ box-shadow:0 20px 60px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.15);trans
 .av-card h3{margin:6px 0 4px;font-size:1.35rem;font-weight:600;letter-spacing:.3px}
 .av-sub{margin:0 0 14px;font-size:.92rem;opacity:.75}
 .av-stars{display:flex;justify-content:center;gap:6px;margin-bottom:6px}
-.av-stars button{background:none;border:0;font-size:36px;line-height:1;cursor:pointer;color:rgba(255,255,255,.22);transition:transform .15s,color .2s,text-shadow .2s}
+.av-stars button{background:none;border:0;font-size:36px;line-height:1;cursor:pointer;color:rgba(255,255,255,.5);transition:transform .15s,color .2s,text-shadow .2s}
 .av-stars button:hover{transform:scale(1.15)}
 .av-stars button.lit{color:#f3d27a;text-shadow:0 0 14px rgba(243,210,122,.8)}
 .av-more{margin-top:10px;text-align:left}
@@ -398,7 +398,7 @@ pre.x-code.has-bar{border-radius:0 0 12px 12px;margin-top:0!important}
 .av-rec input{accent-color:#f3d27a}
 @media (prefers-reduced-motion:reduce){#av-btn{animation:none}}
 </style>
-    <link rel="stylesheet" href="acessibilidade.css" />
+    <link rel="stylesheet" href="acessibilidade.css?v=2" />
     <link rel="stylesheet" href="estudo.css?v=2" />
 </head>
   <body>
@@ -1317,11 +1317,11 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')m.classList.
           <ul>
             <li>Navegação completa pelo teclado, com foco visível e o atalho “Pular para o conteúdo”.</li>
             <li>Botão de acessibilidade (canto inferior esquerdo): tamanho do texto, alto contraste, fonte para dislexia, links sublinhados, texto espaçado, pausa das animações e leitura em voz alta.</li>
-            <li>Tradução para Libras com o VLibras, do Governo Federal.</li>
+            <li>Tradução para Libras com o VLibras, do Governo Federal: pelo botão do VLibras (lado direito da tela) ou pela opção “Traduzir para Libras” no botão de acessibilidade.</li>
             <li>Imagens e simulações com descrição em texto; as preferências de movimento e contraste do seu aparelho são respeitadas.</li>
           </ul>
           <p>Limitações conhecidas: o Sistema Solar em 3D e os gráficos animados são visuais; o conteúdo de cada um também está disponível em texto ou em botões.</p>
-          <p>Encontrou alguma barreira? Me conte abrindo uma <a href="https://github.com/niinacanteiro/eletrons-e-estrelas/issues" target="_blank" rel="noopener noreferrer">issue no GitHub<span class="a11y-sr"> (abre em nova aba)</span></a> ou pelo botão “Avaliar”. Última revisão: novembro de 2026.</p>
+          <p>Encontrou alguma barreira? Me conte abrindo uma <a href="https://github.com/niinacanteiro/eletrons-e-estrelas/issues" target="_blank" rel="noopener noreferrer">issue no GitHub<span class="a11y-sr"> (abre em nova aba)</span></a> ou pelo botão “Avaliar”. Última revisão: dezembro de 2026.</p>
         </section>
         <p>© 2026 Nicoly Canteiro Araújo · Conteúdo gratuito para estudo · <a class="link" href="https://github.com/niinacanteiro" target="_blank" rel="noopener noreferrer">github.com/niinacanteiro<span class="a11y-sr"> (abre em nova aba)</span></a></p>
         <nav aria-label="Voltar às seções" data-auto></nav>
@@ -1822,10 +1822,13 @@ m2.querySelector('.av-x').onclick=fecha2;m2.onclick=function(e){if(e.target===m2
 document.addEventListener('keydown',function(e){if(e.key==='Escape'){if(m2.classList.contains('on'))fecha2();else if(m.classList.contains('on'))fecha()}});
 document.getElementById('av-btn').onclick=abre;
 m.querySelector('.av-copy').onclick=function(){var b=this;navigator.clipboard&&navigator.clipboard.writeText("https://niinacanteiro.github.io/eletrons-e-estrelas/").then(function(){b.textContent='Copiado!';if(window.EEA11y)EEA11y.anunciar('Link do site copiado')})};
-var v=null;try{v=localStorage.getItem('av_visto')||sessionStorage.getItem('av_s')}catch(e){}if(!v)setTimeout(function(){if(!document.querySelector('#av.on,#av2.on,#qr.on'))abre()},8000);})();
+var v=null;try{v=localStorage.getItem('av_visto')||sessionStorage.getItem('av_s')}catch(e){}/* não abre sozinho se a pessoa estiver usando o VLibras, o painel de acessibilidade, a leitura em voz alta ou digitando */
+function ocupado(){var a=document.getElementById('vlibras-app-root'),p=document.getElementById('a11y-painel'),ae=document.activeElement;if(a&&a.dataset.active==='true')return true;if(p&&!p.hidden)return true;if(ae&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName))return true;if(window.speechSynthesis&&speechSynthesis.speaking)return true;return !!document.querySelector('#av.on,#av2.on,#qr.on,#fc.on')}
+var tent=0;function auto(){if(!ocupado())abre();else if(++tent<6)setTimeout(auto,15000)}
+if(!v)setTimeout(auto,8000);})();
 </script>
 <script>(function(){var q=document.getElementById('qr'),b=document.getElementById('qr-btn'),a=document.getElementById('av-btn');if(!q||!b)return;
-function pos(){if(a&&a.offsetWidth)b.style.right=(16+a.offsetWidth+10)+'px'}pos();addEventListener('resize',pos);setTimeout(pos,800);
+function pos(){if(a&&a.offsetWidth)b.style.right=(16+a.offsetWidth+10)+'px'}pos();addEventListener('resize',pos);setTimeout(pos,800);if(window.ResizeObserver&&a)new ResizeObserver(pos).observe(a);
 b.onclick=function(){q.classList.add('on')};function f(){q.classList.remove('on')}q.querySelector('.av-x').onclick=f;q.onclick=function(e){if(e.target===q)f()};document.addEventListener('keydown',function(e){if(e.key==='Escape')f()})})();</script>
 <script>(function(){var f=document.querySelector('.floors'),h=document.querySelector('.hero');if(!f||!h)return;var tk=0;function u(){tk=0;f.classList.toggle('is-show',scrollY>h.offsetHeight*0.55);var so=document.getElementById('sobre');if(so)so.classList.toggle('is-in',scrollY>30)}addEventListener('scroll',function(){if(!tk){tk=1;requestAnimationFrame(u)}},{passive:true});u()})();</script>
 <script>/* Subtítulo digitado: para quando a pessoa pede menos movimento (sistema ou painel de acessibilidade) */

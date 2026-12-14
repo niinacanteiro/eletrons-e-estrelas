@@ -393,7 +393,7 @@ html.a11y-pausar .tw-live::after { display: none; }
   position: fixed;
   left: 16px;
   bottom: 16px;
-  z-index: 9997;
+  z-index: 10001;
   width: 48px;
   height: 48px;
   display: grid;
@@ -417,7 +417,7 @@ html.a11y-pausar .tw-live::after { display: none; }
   position: fixed;
   left: 16px;
   bottom: 76px;
-  z-index: 10000;
+  z-index: 10002;
   width: min(360px, calc(100vw - 32px));
   max-height: calc(100vh - 100px);
   max-height: calc(100dvh - 100px);
@@ -550,6 +550,12 @@ html.a11y-contraste .a11y-botao { background: #000; border: 2px solid #ffe94d; c
 
 /* O widget do VLibras fica acima dos outros botões flutuantes */
 [vw] { z-index: 9996; }
+
+/* Com texto ampliado, os botões flutuantes (QR code e Avaliar) não crescem a ponto de cobrir o botão de acessibilidade */
+html.a11y-escala #qr-btn, html.a11y-escala #av-btn { font-size: 15px !important; }
+@media (max-width: 480px) {
+  html.a11y-escala #qr-btn { font-size: 0 !important; gap: 0; }
+}
 
 /* ============ 7) Declaração de acessibilidade (rodapé) ============ */
 .a11y-declaracao {
