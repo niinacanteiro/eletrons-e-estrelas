@@ -1916,7 +1916,7 @@ function tick(){if(parado())return fixo();i++;live.textContent=txt.slice(0,i);if
 function apaga(){if(parado())return fixo();i--;live.textContent=txt.slice(0,i);if(i>0)t=setTimeout(apaga,12);else t=setTimeout(tick,900)}
 document.addEventListener('ee:movimento',function(){if(parado())fixo();else{clearTimeout(t);p.classList.remove('done');i=txt.length;t=setTimeout(apaga,1500)}});
 if(parado())fixo();else t=setTimeout(tick,600)})();</script>
-<script src="estudo.js?v=2" defer></script><script src="three.min.js" defer></script><script src="motor3d.js?v=1" defer></script><script src="cosmos.js?v=6" defer></script><script src="extras.js?v=3" defer></script>
+<script src="estudo.js?v=3" defer></script><script src="three.min.js" defer></script><script src="motor3d.js?v=1" defer></script><script src="cosmos.js?v=6" defer></script><script src="extras.js?v=3" defer></script>
 <!-- VLibras: tradução do conteúdo para Libras (widget oficial gov.br) -->
 <div vw class="enabled">
   <div vw-access-button class="active"></div>
