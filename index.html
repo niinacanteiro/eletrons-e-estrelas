@@ -1,7 +1,6 @@
 <!doctype html>
 <html lang="pt-BR" data-theme="dark">
   <head>
-    <meta name="lomadee" content="2324685" />
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="google-site-verification" content="MHL9yTXpzzBWT_ZVFPidLEVv1pZMy-zlhARl7H9-MZk" />
@@ -57,21 +56,6 @@
         line-height: 1.6;
       }
       .x-code code { font: inherit; white-space: pre; }
-      .x-ad {
-        margin: 48px 0;
-        min-height: 120px;
-        border: 1px dashed var(--stroke-primary);
-        border-radius: var(--r-m);
-        display: flex;
-        align-items: flex-start;
-        padding: 12px 16px;
-      }
-      .x-ad span {
-        font: var(--type-caption);
-        color: var(--text-secondary);
-        text-transform: uppercase;
-        letter-spacing: 0.06em;
-      }
       .x-lab {
         margin: 32px 0 24px;
         padding: 24px;
@@ -393,11 +377,6 @@ pre.x-code{background:#11131a!important;color:#d4d4d4!important;border:1px solid
 pre.x-code.has-bar{border-radius:0 0 12px 12px;margin-top:0!important}
 .tk-k{color:#c586c0}.tk-t{color:#569cd6}.tk-f{color:#dcdcaa}.tk-s{color:#ce9178}.tk-n{color:#b5cea8}.tk-c{color:#86b874;font-style:italic}.tk-b{color:#4ec9b0}.tk-cst{color:#4fc1ff}.tk-v{color:#9cdcfe}.tk-o{color:#d4d4d4}
 .x-code .is-active{background:rgba(243,210,122,.12)!important;color:inherit!important;box-shadow:inset 3px 0 0 #f3d27a}
-/* espaços de anúncio discretos (banners, sem pop-up) */
-.x-ad{display:flex!important;flex-direction:column;align-items:center;gap:8px;min-height:0;margin:40px auto;padding:10px 12px;border:1px solid rgba(255,255,255,.08);border-radius:14px;background:rgba(10,12,24,.35);max-width:760px}
-.x-ad>span{align-self:flex-start;font-size:11px;opacity:.7}
-.x-ad__slot{width:100%;display:flex;justify-content:center;overflow:hidden}
-.x-ad__slot iframe{max-width:100%;border:0}
 
 #qr{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(2,3,8,.35);opacity:0;pointer-events:none;transition:opacity .4s}
 #qr.on{opacity:1;pointer-events:auto}#qr.on .av-card{transform:none}
@@ -425,7 +404,7 @@ pre.x-code.has-bar{border-radius:0 0 12px 12px;margin-top:0!important}
   <body>
 <a class="a11y-pular" href="#conteudo">Pular para o conteúdo</a>
 <canvas id="cosmos" aria-hidden="true"></canvas>
-<nav class="floors" aria-label="Andares da página"><p class="floors__title" aria-hidden="true">ANDARES</p><ol><li class="floors__fill" role="none" aria-hidden="true"></li><li><a href="#top" data-floor="top"><span class="floors__n" aria-hidden="true">01</span><span class="floors__dot" aria-hidden="true"></span><span class="floors__lbl">Início</span></a></li><li><a href="#sobre" data-floor="sobre"><span class="floors__n" aria-hidden="true">02</span><span class="floors__dot" aria-hidden="true"></span><span class="floors__lbl">Sobre</span></a></li><li><a href="#sumario" data-floor="sumario"><span class="floors__n" aria-hidden="true">03</span><span class="floors__dot" aria-hidden="true"></span><span class="floors__lbl">Sumário</span></a></li><li><a href="#fundamentos" data-floor="fundamentos"><span class="floors__n" aria-hidden="true">04</span><span class="floors__dot" aria-hidden="true"></span><span class="floors__lbl">Fundamentos</span></a></li><li><a href="#rc" data-floor="rc"><span class="floors__n" aria-hidden="true">05</span><span class="floors__dot" aria-hidden="true"></span><span class="floors__lbl">Circuito RC</span></a></li><li><a href="#python" data-floor="python"><span class="floors__n" aria-hidden="true">06</span><span class="floors__dot" aria-hidden="true"></span><span class="floors__lbl">Interpolação</span></a></li><li><a href="#motor" data-floor="motor"><span class="floors__n" aria-hidden="true">07</span><span class="floors__dot" aria-hidden="true"></span><span class="floors__lbl">Motor de indução</span></a></li><li><a href="#potencia" data-floor="potencia"><span class="floors__n" aria-hidden="true">08</span><span class="floors__dot" aria-hidden="true"></span><span class="floors__lbl">Potência e PSIM</span></a></li><li><a href="#arduino" data-floor="arduino"><span class="floors__n" aria-hidden="true">09</span><span class="floors__dot" aria-hidden="true"></span><span class="floors__lbl">Arduino</span></a></li><li><a href="#latex" data-floor="latex"><span class="floors__n" aria-hidden="true">10</span><span class="floors__dot" aria-hidden="true"></span><span class="floors__lbl">LaTeX</span></a></li><li><a href="#ceu" data-floor="ceu"><span class="floors__n" aria-hidden="true">11</span><span class="floors__dot" aria-hidden="true"></span><span class="floors__lbl">Céu</span></a></li><li><a href="#estudar" data-floor="estudar"><span class="floors__n" aria-hidden="true">12</span><span class="floors__dot" aria-hidden="true"></span><span class="floors__lbl">Estudar</span></a></li><li><a href="#referencias" data-floor="referencias"><span class="floors__n" aria-hidden="true">13</span><span class="floors__dot" aria-hidden="true"></span><span class="floors__lbl">Referências</span></a></li><li><a href="#material" data-floor="material"><span class="floors__n" aria-hidden="true">14</span><span class="floors__dot" aria-hidden="true"></span><span class="floors__lbl">Material</span></a></li><li><a href="#visitantes" data-floor="visitantes"><span class="floors__n" aria-hidden="true">15</span><span class="floors__dot" aria-hidden="true"></span><span class="floors__lbl">Visitantes</span></a></li></ol></nav>
+<nav class="floors" aria-label="Andares da página"><p class="floors__title" aria-hidden="true">ANDARES</p><ol><li class="floors__fill" role="none" aria-hidden="true"></li><li><a href="#top" data-floor="top"><span class="floors__n" aria-hidden="true">01</span><span class="floors__dot" aria-hidden="true"></span><span class="floors__lbl">Início</span></a></li><li><a href="#sobre" data-floor="sobre"><span class="floors__n" aria-hidden="true">02</span><span class="floors__dot" aria-hidden="true"></span><span class="floors__lbl">Sobre</span></a></li><li><a href="#sumario" data-floor="sumario"><span class="floors__n" aria-hidden="true">03</span><span class="floors__dot" aria-hidden="true"></span><span class="floors__lbl">Sumário</span></a></li><li><a href="#fundamentos" data-floor="fundamentos"><span class="floors__n" aria-hidden="true">04</span><span class="floors__dot" aria-hidden="true"></span><span class="floors__lbl">Fundamentos</span></a></li><li><a href="#rc" data-floor="rc"><span class="floors__n" aria-hidden="true">05</span><span class="floors__dot" aria-hidden="true"></span><span class="floors__lbl">Circuito RC</span></a></li><li><a href="#python" data-floor="python"><span class="floors__n" aria-hidden="true">06</span><span class="floors__dot" aria-hidden="true"></span><span class="floors__lbl">Interpolação</span></a></li><li><a href="#motor" data-floor="motor"><span class="floors__n" aria-hidden="true">07</span><span class="floors__dot" aria-hidden="true"></span><span class="floors__lbl">Motor de indução</span></a></li><li><a href="#potencia" data-floor="potencia"><span class="floors__n" aria-hidden="true">08</span><span class="floors__dot" aria-hidden="true"></span><span class="floors__lbl">Potência e PSIM</span></a></li><li><a href="#arduino" data-floor="arduino"><span class="floors__n" aria-hidden="true">09</span><span class="floors__dot" aria-hidden="true"></span><span class="floors__lbl">Arduino</span></a></li><li><a href="#latex" data-floor="latex"><span class="floors__n" aria-hidden="true">10</span><span class="floors__dot" aria-hidden="true"></span><span class="floors__lbl">LaTeX</span></a></li><li><a href="#ceu" data-floor="ceu"><span class="floors__n" aria-hidden="true">11</span><span class="floors__dot" aria-hidden="true"></span><span class="floors__lbl">Céu</span></a></li><li><a href="#estudar" data-floor="estudar"><span class="floors__n" aria-hidden="true">12</span><span class="floors__dot" aria-hidden="true"></span><span class="floors__lbl">Estudar</span></a></li><li><a href="#referencias" data-floor="referencias"><span class="floors__n" aria-hidden="true">13</span><span class="floors__dot" aria-hidden="true"></span><span class="floors__lbl">Referências</span></a></li><li><a href="#material" data-floor="material"><span class="floors__n" aria-hidden="true">14</span><span class="floors__dot" aria-hidden="true"></span><span class="floors__lbl">Material</span></a></li></ol></nav>
     <div class="page" id="top">
       <header class="nav glass" data-auto></header>
       <main class="main" id="conteudo" tabindex="-1">
@@ -1329,49 +1308,6 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')m.classList.
               <div class="links"><a class="btn" href="https://meli.la/2xmGLo7" target="_blank" rel="noopener noreferrer sponsored">Ver oferta<span class="a11y-sr">: Calculadora científica Casio fx-991LACW ClassWiz no Mercado Livre (abre em nova aba)</span></a></div>
             </div>
           </div>
-          <h3 class="mat-sub">Lojas para estudar e montar projetos</h3>
-          <div class="cards">
-            <div>
-              <h3>TeraByte Shop</h3>
-              <p>Peças de computador, componentes e periféricos</p>
-              <div class="links"><a class="btn" href="https://lmdee.link/GBEGMh7Y9o7A" target="_blank" rel="noopener noreferrer sponsored">Visitar loja<span class="a11y-sr">: loja TeraByte Shop (abre em nova aba)</span></a></div>
-            </div>
-            <div>
-              <h3>Livrarias Curitiba</h3>
-              <p>Livros técnicos, de engenharia e de ciências</p>
-              <div class="links"><a class="btn" href="https://lmdee.link/9s1b72pwevi3" target="_blank" rel="noopener noreferrer sponsored">Visitar loja<span class="a11y-sr">: Livrarias Curitiba (abre em nova aba)</span></a></div>
-            </div>
-            <div>
-              <h3>Xiaomi</h3>
-              <p>Celulares, fones e eletrônicos</p>
-              <div class="links"><a class="btn" href="https://lmdee.link/379d7obW0Hxb" target="_blank" rel="noopener noreferrer sponsored">Visitar loja<span class="a11y-sr">: loja Xiaomi (abre em nova aba)</span></a></div>
-            </div>
-            <div>
-              <h3>Concórdia Informática</h3>
-              <p>Notebooks, monitores e acessórios de informática</p>
-              <div class="links"><a class="btn" href="https://lmdee.link/Mw82mwQC7M0G" target="_blank" rel="noopener noreferrer sponsored">Visitar loja<span class="a11y-sr">: loja Concórdia Informática (abre em nova aba)</span></a></div>
-            </div>
-            <div>
-              <h3>Walita</h3>
-              <p>Eletroportáteis para o dia a dia</p>
-              <div class="links"><a class="btn" href="https://lmdee.link/2ikFe0AlfgiT" target="_blank" rel="noopener noreferrer sponsored">Visitar loja<span class="a11y-sr">: loja Walita (abre em nova aba)</span></a></div>
-            </div>
-          </div>
-          <p class="fineprint">Alguns links desta seção podem gerar uma pequena comissão para o site, sem nenhum custo extra para você. Preços e estoque podem mudar na loja.</p>
-        </section>
-
-        <section class="section" id="visitantes">
-          <div class="head">
-            <p class="head__eyebrow">Visitantes</p>
-            <h2>Quem já passou por aqui.</h2>
-          </div>
-          <section class="stats" aria-label="Contador de visitas">
-            <div class="stat"><span class="stat__fig" id="visit-count" aria-live="polite">—</span><span class="stat__label">Visitas no total</span></div>
-          </section>
-          <div class="links">
-            <a class="btn" href="https://eletronseestrelas.goatcounter.com" target="_blank" rel="noopener noreferrer">Ver gráfico de visitas<span class="a11y-sr"> (abre em nova aba)</span></a>
-          </div>
-          <p class="fineprint">Contagem anônima pelo GoatCounter, sem cookies.</p>
         </section>
       </main>
       <footer class="foot">
@@ -1796,22 +1732,6 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')m.classList.
         });
         gate();
 
-        /* ---------- Visitantes ---------- */
-        var vc = $("visit-count");
-        var vEnd = new Date(Date.now() + 864e5).toISOString().slice(0, 10);
-        fetch("https://eletronseestrelas.goatcounter.com/counter/TOTAL.json?start=2025-01-01&end=" + vEnd + "&_=" + Date.now(), { cache: "no-store" })
-          .then(function (r) { if (!r.ok) throw new Error(); return r.json(); })
-          .then(function (j) {
-            var total = parseInt(String(j.count).replace(/\D/g, ""), 10);
-            if (isNaN(total)) throw new Error();
-            var t0 = performance.now();
-            (function step(now) {
-              var f = Math.min(1, (now - t0) / 1400), e = 1 - Math.pow(1 - f, 3);
-              vc.textContent = Math.round(total * e).toLocaleString("pt-BR");
-              if (f < 1) requestAnimationFrame(step);
-            })(t0);
-          })
-          .catch(function () { vc.textContent = "—"; });
       })();
     </script>
     <script data-goatcounter="https://eletronseestrelas.goatcounter.com/count" async src="contador.js"></script>
