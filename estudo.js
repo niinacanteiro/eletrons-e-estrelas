@@ -6,62 +6,62 @@
   /* ================= BANCO DE FLASH CARDS ================= */
   var DECKS = {
     fundamentos: { nome: "Fundamentos de circuitos", cards: [
-      ["O que é corrente elétrica?", "É a taxa com que a carga atravessa uma seção do condutor: i = dq/dt. Unidade: ampère (A) = coulomb por segundo."],
-      ["O que é tensão elétrica?", "É a energia necessária para levar uma unidade de carga de um ponto a outro: v = dw/dq. Unidade: volt (V) = joule por coulomb."],
-      ["Como se calcula a potência de um elemento?", "p = v · i. Pela convenção passiva, p > 0 significa que o elemento absorve energia; p < 0, que fornece."],
-      ["Enuncie a Lei de Ohm.", "Num resistor linear, a tensão é proporcional à corrente: v = R · i. R é a resistência, em ohms (Ω)."],
-      ["De que depende a resistência de um fio?", "R = ρ · L / A: cresce com a resistividade ρ do material e com o comprimento L, e diminui com a área A da seção."],
+      ["O que é corrente elétrica?", "É a taxa com que a carga atravessa uma seção do condutor: \\(i = \\frac{dq}{dt}\\). Unidade: ampère (A) = coulomb por segundo."],
+      ["O que é tensão elétrica?", "É a energia necessária para levar uma unidade de carga de um ponto a outro: \\(v = \\frac{dw}{dq}\\). Unidade: volt (V) = joule por coulomb."],
+      ["Como se calcula a potência de um elemento?", "\\(p = v \\cdot i\\). Pela convenção passiva, \\(p > 0\\) significa que o elemento absorve energia; \\(p < 0\\), que fornece."],
+      ["Enuncie a Lei de Ohm.", "Num resistor linear, a tensão é proporcional à corrente: \\(v = R \\cdot i\\). \\(R\\) é a resistência, em ohms (\\(\\Omega\\))."],
+      ["De que depende a resistência de um fio?", "\\(R = \\frac{\\rho \\cdot L}{A}\\): cresce com a resistividade \\(\\rho\\) do material e com o comprimento \\(L\\), e diminui com a área \\(A\\) da seção."],
       ["O que diz a Lei de Kirchhoff das Correntes (LKC)?", "A soma das correntes que entram num nó é igual à soma das que saem. É a conservação da carga."],
       ["O que diz a Lei de Kirchhoff das Tensões (LKT)?", "A soma algébrica das tensões numa malha fechada é zero. É a conservação da energia."],
-      ["Resistência equivalente em série?", "Soma direta: Req = R1 + R2 + … + Rn. A corrente é a mesma em todos."],
-      ["Resistência equivalente em paralelo?", "1/Req = 1/R1 + 1/R2 + … Para dois resistores: Req = R1·R2/(R1+R2). A tensão é a mesma em todos."],
-      ["Fórmula do divisor de tensão?", "Com R1 e R2 em série sob V: a tensão em R2 é V2 = V · R2/(R1+R2)."]
+      ["Resistência equivalente em série?", "Soma direta: \\(R_{\\text{eq}} = R_1 + R_2 + \\dots + R_n\\). A corrente é a mesma em todos."],
+      ["Resistência equivalente em paralelo?", "\\(\\frac{1}{R_{\\text{eq}}} = \\frac{1}{R_1} + \\frac{1}{R_2} + \\dots\\) Para dois resistores: \\(R_{\\text{eq}} = \\frac{R_1 \\cdot R_2}{R_1 + R_2}\\). A tensão é a mesma em todos."],
+      ["Fórmula do divisor de tensão?", "Com \\(R_1\\) e \\(R_2\\) em série sob \\(V\\): a tensão em \\(R_2\\) é \\(V_2 = V \\cdot \\frac{R_2}{R_1 + R_2}\\)."]
     ]},
     rc: { nome: "Circuito RC", cards: [
-      ["O que é a constante de tempo τ de um circuito RC?", "τ = R · C, em segundos. Mede a rapidez da carga e da descarga do capacitor."],
-      ["Quanto o capacitor carrega após 1τ?", "Cerca de 63,2% da tensão da fonte, porque 1 − e⁻¹ ≈ 0,632."],
-      ["Após quanto tempo se considera o capacitor carregado?", "Em 5τ ele atinge cerca de 99,3% da tensão final; na prática, considera-se o regime permanente."],
-      ["Equação da tensão na carga?", "v_C(t) = V_s · (1 − e^(−t/τ))."],
-      ["Equação da tensão na descarga?", "v_C(t) = V_0 · e^(−t/τ), em que V_0 é a tensão inicial do capacitor."],
+      ["O que é a constante de tempo \\(\\tau\\) de um circuito RC?", "\\(\\tau = R \\cdot C\\), em segundos. Mede a rapidez da carga e da descarga do capacitor."],
+      ["Quanto o capacitor carrega após \\(1\\tau\\)?", "Cerca de 63,2% da tensão da fonte, porque \\(1 - e^{-1} \\approx 0{,}632\\)."],
+      ["Após quanto tempo se considera o capacitor carregado?", "Em \\(5\\tau\\) ele atinge cerca de 99,3% da tensão final; na prática, considera-se o regime permanente."],
+      ["Equação da tensão na carga?", "\\(v_C(t) = V_s \\cdot \\left(1 - e^{-t/\\tau}\\right)\\)."],
+      ["Equação da tensão na descarga?", "\\(v_C(t) = V_0 \\cdot e^{-t/\\tau}\\), em que \\(V_0\\) é a tensão inicial do capacitor."],
       ["Como o capacitor se comporta em regime permanente CC?", "Como um circuito aberto: a corrente cai a zero e toda a tensão fica sobre ele."],
-      ["Energia armazenada num capacitor?", "W = ½ · C · V². Ela fica no campo elétrico entre as placas."],
-      ["Por que a tensão do capacitor não pode saltar instantaneamente?", "Porque i = C · dv/dt: um salto de tensão exigiria corrente infinita."]
+      ["Energia armazenada num capacitor?", "\\(W = \\frac{1}{2} \\cdot C \\cdot V^{2}\\). Ela fica no campo elétrico entre as placas."],
+      ["Por que a tensão do capacitor não pode saltar instantaneamente?", "Porque \\(i = C \\cdot \\frac{dv}{dt}\\): um salto de tensão exigiria corrente infinita."]
     ]},
     interpolacao: { nome: "Interpolação quadrática", cards: [
       ["O que é interpolar?", "Estimar o valor de uma função entre pontos conhecidos usando uma função mais simples (aqui, um polinômio) que passa por eles."],
-      ["Quantos pontos definem uma parábola única?", "Três pontos com abscissas distintas definem um único polinômio de grau ≤ 2."],
-      ["Forma de Lagrange do polinômio de grau 2?", "P(x) = y0·L0(x) + y1·L1(x) + y2·L2(x), com L0 = (x−x1)(x−x2)/((x0−x1)(x0−x2)) e análogos."],
+      ["Quantos pontos definem uma parábola única?", "Três pontos com abscissas distintas definem um único polinômio de grau \\(\\leq 2\\)."],
+      ["Forma de Lagrange do polinômio de grau 2?", "\\(P(x) = y_0 \\cdot L_0(x) + y_1 \\cdot L_1(x) + y_2 \\cdot L_2(x)\\), com \\(L_0 = \\frac{(x - x_1)(x - x_2)}{(x_0 - x_1)(x_0 - x_2)}\\) e análogos."],
       ["Qual o risco de extrapolar?", "Fora do intervalo dos pontos o erro pode crescer muito, porque nada garante que a função real siga a parábola."],
-      ["Como é o erro da interpolação quadrática?", "E(x) = f'''(ξ)/3! · (x−x0)(x−x1)(x−x2), para algum ξ no intervalo dos pontos."],
-      ["Que sistema linear gera os coeficientes a, b, c?", "O sistema de Vandermonde: a·xi² + b·xi + c = yi, para i = 0, 1, 2."]
+      ["Como é o erro da interpolação quadrática?", "\\(E(x) = \\frac{f'''(\\xi)}{3!} \\cdot (x - x_0)(x - x_1)(x - x_2)\\), para algum \\(\\xi\\) no intervalo dos pontos."],
+      ["Que sistema linear gera os coeficientes a, b, c?", "O sistema de Vandermonde: \\(a \\cdot x_i^{2} + b \\cdot x_i + c = y_i\\), para \\(i = 0, 1, 2\\)."]
     ]},
     motor: { nome: "Motor de indução gaiola de esquilo", cards: [
       ["Por que o motor se chama ‘de indução’?", "Porque o rotor não recebe corrente por fios: a corrente nele é induzida pelo campo girante do estator, pela Lei de Faraday."],
       ["O que é a ‘gaiola de esquilo’?", "O enrolamento do rotor: barras de alumínio ou cobre nas ranhuras, curto-circuitadas por dois anéis nas pontas. Sem as chapas, parece uma roda de hamster."],
-      ["Fórmula da velocidade síncrona?", "n_s = 120 · f / p, em rpm, com f em hertz e p o número de polos. Em 60 Hz e 4 polos: 1800 rpm."],
-      ["O que é escorregamento?", "A diferença relativa entre a velocidade do campo e a do rotor: s = (n_s − n)/n_s. Em carga nominal costuma ficar entre 1% e 6%."],
+      ["Fórmula da velocidade síncrona?", "\\(n_s = \\frac{120 \\cdot f}{p}\\), em rpm, com \\(f\\) em hertz e \\(p\\) o número de polos. Em 60 Hz e 4 polos: 1800 rpm."],
+      ["O que é escorregamento?", "A diferença relativa entre a velocidade do campo e a do rotor: \\(s = \\frac{n_s - n}{n_s}\\). Em carga nominal costuma ficar entre 1% e 6%."],
       ["Por que o rotor nunca alcança a velocidade síncrona?", "Se girasse junto com o campo, não haveria variação de fluxo nas barras, logo nem tensão induzida, nem corrente, nem torque."],
-      ["Qual a frequência das correntes do rotor?", "f_r = s · f. Com s = 3% em 60 Hz, f_r = 1,8 Hz."],
-      ["Como a potência do entreferro se divide no rotor?", "Uma fração s vira perda Joule no rotor (s·P_ef) e o restante, (1−s)·P_ef, vira potência mecânica."],
+      ["Qual a frequência das correntes do rotor?", "\\(f_r = s \\cdot f\\). Com \\(s = 3\\%\\) em 60 Hz, \\(f_r = 1{,}8\\,\\text{Hz}\\)."],
+      ["Como a potência do entreferro se divide no rotor?", "Uma fração \\(s\\) vira perda Joule no rotor (\\(s \\cdot P_{\\text{ef}}\\)) e o restante, \\((1 - s) \\cdot P_{\\text{ef}}\\), vira potência mecânica."],
       ["Como o torque depende da tensão?", "O torque é aproximadamente proporcional ao quadrado da tensão: com 90% da tensão, o torque cai para cerca de 81%."],
       ["Para que serve o pacote de chapas de aço-silício?", "Conduzir bem o fluxo magnético e, por ser laminado e isolado, reduzir as correntes parasitas (de Foucault) e as perdas no ferro."],
       ["Para onde vão as perdas do motor?", "Todas viram calor (1ª lei da termodinâmica) e saem por condução até a carcaça, convecção forçada pelo ventilador e radiação."],
       ["O que indica a classe de isolamento F?", "Que o sistema isolante suporta até 155 °C no ponto mais quente. Classe B: 130 °C; H: 180 °C."],
       ["Como inverter o sentido de giro?", "Trocando duas das três fases da alimentação: o campo girante passa a girar ao contrário."],
-      ["Por que a partida estrela-triângulo reduz a corrente?", "Na ligação estrela cada bobina recebe a tensão de linha dividida por √3; corrente e torque de partida caem para cerca de 1/3."],
-      ["Como o inversor de frequência controla a velocidade?", "Variando f (e a tensão junto, mantendo V/f quase constante para preservar o fluxo), muda a velocidade síncrona n_s = 120f/p."]
+      ["Por que a partida estrela-triângulo reduz a corrente?", "Na ligação estrela cada bobina recebe a tensão de linha dividida por \\(\\sqrt{3}\\); corrente e torque de partida caem para cerca de \\(\\frac{1}{3}\\)."],
+      ["Como o inversor de frequência controla a velocidade?", "Variando \\(f\\) (e a tensão junto, mantendo \\(\\frac{V}{f}\\) quase constante para preservar o fluxo), muda a velocidade síncrona \\(n_s = \\frac{120 f}{p}\\)."]
     ]},
     arduino: { nome: "Arduino e sensores", cards: [
-      ["Como calcular o resistor de um LED no Arduino?", "R = (V_cc − V_f)/I. Com 5 V, LED vermelho de 2 V e 20 mA: 150 Ω; usa-se o valor comercial acima, 220 Ω."],
-      ["Como o HC-SR04 mede distância?", "Emite um pulso ultrassônico e mede o tempo t do eco. A distância é d = v·t/2 (ida e volta), com v ≈ 343 m/s a 20 °C."],
-      ["Atalho para o HC-SR04 em centímetros?", "d (cm) ≈ t (µs) / 58, que já embute a velocidade do som e a divisão por 2."],
+      ["Como calcular o resistor de um LED no Arduino?", "\\(R = \\frac{V_{\\text{cc}} - V_f}{I}\\). Com 5 V, LED vermelho de 2 V e 20 mA: 150 Ω; usa-se o valor comercial acima, 220 Ω."],
+      ["Como o HC-SR04 mede distância?", "Emite um pulso ultrassônico e mede o tempo \\(t\\) do eco. A distância é \\(d = \\frac{v \\cdot t}{2}\\) (ida e volta), com \\(v \\approx 343\\,\\text{m/s}\\) a 20 °C."],
+      ["Atalho para o HC-SR04 em centímetros?", "\\(d\\,(\\text{cm}) \\approx \\frac{t\\,(\\mu\\text{s})}{58}\\), que já embute a velocidade do som e a divisão por 2."],
       ["O que fazem setup() e loop()?", "setup() roda uma vez ao ligar (configura pinos); loop() repete para sempre a lógica principal."],
       ["Para que serve o pinMode()?", "Define se um pino digital é entrada (INPUT, INPUT_PULLUP) ou saída (OUTPUT)."],
       ["Qual a diferença entre digitalWrite e analogWrite?", "digitalWrite põe o pino em 0 ou 5 V; analogWrite gera PWM (0 a 255), uma onda quadrada cuja razão cíclica simula tensões médias."]
     ]},
     ceu: { nome: "Astronomia", cards: [
       ["O que é um ano-luz?", "A distância que a luz percorre no vácuo em um ano: cerca de 9,46 trilhões de km. É unidade de distância, não de tempo."],
-      ["De onde vem a energia do Sol?", "Da fusão nuclear de hidrogênio em hélio no núcleo; a massa que ‘some’ vira energia, segundo E = mc²."],
+      ["De onde vem a energia do Sol?", "Da fusão nuclear de hidrogênio em hélio no núcleo; a massa que ‘some’ vira energia, segundo \\(E = mc^{2}\\)."],
       ["Por que vemos fases da Lua?", "Porque, ao longo do mês, vemos de ângulos diferentes a metade da Lua iluminada pelo Sol."],
       ["O que é uma nebulosa?", "Uma nuvem de gás e poeira interestelar; algumas são berçários onde nascem estrelas."],
       ["Qual a relação entre elétrons e a luz das estrelas?", "Quando elétrons dos átomos mudam de nível de energia, emitem ou absorvem fótons de frequências bem definidas: são as linhas do espectro, que revelam a composição das estrelas."]
@@ -72,44 +72,50 @@
   // [pergunta, [alternativas], índice correto, explicação]
   var QUIZ = {
     fundamentos: [
-      ["Um circuito simples tem uma fonte de 5 V ligada a um único resistor de 220 Ω. Pela Lei de Ohm (V = R · i, então i = V / R), qual é a corrente que passa pelo resistor? Dica: 1 A = 1000 mA.", ["≈ 2,3 mA", "≈ 22,7 mA", "≈ 44 mA", "1,1 A"], 1, "i = V / R = 5 V / 220 Ω ≈ 0,0227 A. Multiplicando por 1000, dá ≈ 22,7 mA."],
-      ["Dois resistores iguais, cada um de 10 kΩ, são ligados em paralelo (lado a lado, entre os mesmos dois pontos). Qual é a resistência equivalente? Use 1/Req = 1/R1 + 1/R2, ou o atalho: resistores iguais em paralelo equivalem a R dividido pela quantidade.", ["20 kΩ", "10 kΩ", "5 kΩ", "2,5 kΩ"], 2, "1/Req = 1/10 + 1/10 = 2/10, então Req = 5 kΩ. Pelo atalho: 10 kΩ / 2 = 5 kΩ. Em paralelo, a equivalente é sempre menor que o menor resistor."],
+      ["Um circuito simples tem uma fonte de 5 V ligada a um único resistor de 220 Ω. Pela Lei de Ohm (\\(V = R \\cdot i\\), então \\(i = \\frac{V}{R}\\)), qual é a corrente que passa pelo resistor? Dica: \\(1\\,\\text{A} = 1000\\,\\text{mA}\\).", ["≈ 2,3 mA", "≈ 22,7 mA", "≈ 44 mA", "1,1 A"], 1, "\\(i = \\frac{V}{R} = \\frac{5\\,\\text{V}}{220\\,\\Omega} \\approx 0{,}0227\\,\\text{A}\\). Multiplicando por 1000, dá ≈ 22,7 mA."],
+      ["Dois resistores iguais, cada um de 10 kΩ, são ligados em paralelo (lado a lado, entre os mesmos dois pontos). Qual é a resistência equivalente? Use \\(\\frac{1}{R_{\\text{eq}}} = \\frac{1}{R_1} + \\frac{1}{R_2}\\), ou o atalho: resistores iguais em paralelo equivalem a R dividido pela quantidade.", ["20 kΩ", "10 kΩ", "5 kΩ", "2,5 kΩ"], 2, "\\(\\frac{1}{R_{\\text{eq}}} = \\frac{1}{10} + \\frac{1}{10} = \\frac{2}{10}\\), então \\(R_{\\text{eq}} = 5\\,\\text{k}\\Omega\\). Pelo atalho: \\(\\frac{10\\,\\text{k}\\Omega}{2} = 5\\,\\text{k}\\Omega\\). Em paralelo, a equivalente é sempre menor que o menor resistor."],
       ["A Lei de Kirchhoff das Correntes (LKC) diz que, num nó (ponto onde fios se encontram), a soma das correntes que entram é igual à soma das que saem. Essa lei é consequência da conservação de qual grandeza física?", ["energia", "carga elétrica", "momento linear", "potência reativa"], 1, "Carga não pode se acumular nem sumir no nó: tudo o que entra precisa sair. Por isso a LKC expressa a conservação da carga. (A LKT, das tensões, é que vem da conservação da energia.)"],
-      ["Uma lâmpada tem potência de 60 W e está ligada numa tomada de 127 V. A potência elétrica é P = V · i, logo i = P / V. Qual é a corrente aproximada que a lâmpada puxa da rede?", ["0,47 A", "2,1 A", "7,6 kA", "60 A"], 0, "i = P / V = 60 W / 127 V ≈ 0,47 A."],
-      ["Um divisor de tensão tem dois resistores em série, R1 = 1 kΩ e R2 = 2 kΩ, ligados a uma bateria de 9 V. Qual é a tensão sobre R2? Fórmula do divisor: V2 = V · R2 / (R1 + R2).", ["3 V", "4,5 V", "6 V", "9 V"], 2, "V2 = 9 · 2 / (1 + 2) = 9 · 2/3 = 6 V. O resistor maior fica com a maior parte da tensão; R1 fica com os 3 V restantes."]
+      ["Uma lâmpada tem potência de 60 W e está ligada numa tomada de 127 V. A potência elétrica é \\(P = V \\cdot i\\), logo \\(i = \\frac{P}{V}\\). Qual é a corrente aproximada que a lâmpada puxa da rede?", ["0,47 A", "2,1 A", "7,6 kA", "60 A"], 0, "\\(i = \\frac{P}{V} = \\frac{60\\,\\text{W}}{127\\,\\text{V}} \\approx 0{,}47\\,\\text{A}\\)."],
+      ["Um divisor de tensão tem dois resistores em série, \\(R_1 = 1\\,\\text{k}\\Omega\\) e \\(R_2 = 2\\,\\text{k}\\Omega\\), ligados a uma bateria de 9 V. Qual é a tensão sobre \\(R_2\\)? Fórmula do divisor: \\(V_2 = V \\cdot \\frac{R_2}{R_1 + R_2}\\).", ["3 V", "4,5 V", "6 V", "9 V"], 2, "\\(V_2 = \\frac{9 \\cdot 2}{1 + 2} = 9 \\cdot \\frac{2}{3} = 6\\,\\text{V}\\). O resistor maior fica com a maior parte da tensão; \\(R_1\\) fica com os 3 V restantes."]
     ],
     rc: [
-      ["Num circuito RC, a constante de tempo é τ = R · C (resultado em segundos quando R está em ohms e C em farads). Se R = 10 kΩ (10 000 Ω) e C = 100 µF (100 × 10⁻⁶ F), quanto vale τ?", ["0,1 s", "1 s", "10 s", "100 s"], 1, "τ = 10 000 Ω · 0,0001 F = 1 s."],
-      ["Um capacitor descarregado começa a carregar por um resistor ligado a uma fonte de tensão V_s. A tensão nele segue v_C(t) = V_s · (1 − e^(−t/τ)). Depois de passar exatamente um tempo t = τ (1 constante de tempo), quanto da tensão da fonte o capacitor terá? Use e⁻¹ ≈ 0,37.", ["≈ 37% de V_s", "50% de V_s", "≈ 63% de V_s", "≈ 99% de V_s"], 2, "Com t = τ: 1 − e⁻¹ ≈ 1 − 0,37 = 0,63, ou seja, cerca de 63% de V_s."],
-      ["Um capacitor ideal está ligado a uma fonte de tensão contínua (CC) há muito tempo, já totalmente carregado (regime permanente). A corrente no capacitor é i = C · dv/dt. Como a tensão não varia mais, o capacitor passa a se comportar como:", ["um curto-circuito (fio)", "um circuito aberto (interrompe a corrente)", "uma fonte de corrente", "um resistor de R ohms"], 1, "Tensão constante ⇒ dv/dt = 0 ⇒ i = 0. Sem corrente, ele age como um circuito aberto."],
-      ["Num circuito RC, o tempo de carga do capacitor é proporcional à constante de tempo τ = R · C. Se você dobrar o valor do resistor R e mantiver o mesmo capacitor C, o que acontece com o tempo de carga?", ["cai pela metade", "não muda", "dobra", "quadruplica"], 2, "τ = R · C: com 2R, τ vira 2RC. O capacitor demora o dobro para carregar."],
-      ["Um capacitor C começa descarregado e é carregado por um resistor R até a tensão V da fonte. A fonte entrega no total a energia C · V², e o capacitor guarda W = ½ · C · V². Quanto de energia foi dissipado (virou calor) no resistor durante essa carga completa?", ["zero", "igual à energia guardada no capacitor (½CV²)", "o dobro da guardada (2 · ½CV²)", "metade da guardada (¼CV²)"], 1, "Dissipada = entregue − guardada = CV² − ½CV² = ½CV², igual à guardada no capacitor. Isso vale para qualquer valor de R."]
+      ["Num circuito RC, a constante de tempo é \\(\\tau = R \\cdot C\\) (resultado em segundos quando \\(R\\) está em ohms e \\(C\\) em farads). Se \\(R = 10\\,\\text{k}\\Omega\\) (\\(10\\,000\\,\\Omega\\)) e \\(C = 100\\,\\mu\\text{F}\\) (\\(100 \\times 10^{-6}\\,\\text{F}\\)), quanto vale \\(\\tau\\)?", ["0,1 s", "1 s", "10 s", "100 s"], 1, "\\(\\tau = 10\\,000\\,\\Omega \\cdot 0{,}0001\\,\\text{F} = 1\\,\\text{s}\\)."],
+      ["Um capacitor descarregado começa a carregar por um resistor ligado a uma fonte de tensão \\(V_s\\). A tensão nele segue \\(v_C(t) = V_s \\cdot \\left(1 - e^{-t/\\tau}\\right)\\). Depois de passar exatamente um tempo \\(t = \\tau\\) (1 constante de tempo), quanto da tensão da fonte o capacitor terá? Use \\(e^{-1} \\approx 0{,}37\\).", ["≈ 37% de \\(V_s\\)", "50% de \\(V_s\\)", "≈ 63% de \\(V_s\\)", "≈ 99% de \\(V_s\\)"], 2, "Com \\(t = \\tau\\): \\(1 - e^{-1} \\approx 1 - 0{,}37 = 0{,}63\\), ou seja, cerca de 63% de \\(V_s\\)."],
+      ["Um capacitor ideal está ligado a uma fonte de tensão contínua (CC) há muito tempo, já totalmente carregado (regime permanente). A corrente no capacitor é \\(i = C \\cdot \\frac{dv}{dt}\\). Como a tensão não varia mais, o capacitor passa a se comportar como:", ["um curto-circuito (fio)", "um circuito aberto (interrompe a corrente)", "uma fonte de corrente", "um resistor de R ohms"], 1, "Tensão constante \\(\\Rightarrow \\frac{dv}{dt} = 0 \\Rightarrow i = 0\\). Sem corrente, ele age como um circuito aberto."],
+      ["Num circuito RC, o tempo de carga do capacitor é proporcional à constante de tempo \\(\\tau = R \\cdot C\\). Se você dobrar o valor do resistor \\(R\\) e mantiver o mesmo capacitor \\(C\\), o que acontece com o tempo de carga?", ["cai pela metade", "não muda", "dobra", "quadruplica"], 2, "\\(\\tau = R \\cdot C\\): com \\(2R\\), \\(\\tau\\) vira \\(2RC\\). O capacitor demora o dobro para carregar."],
+      ["Um capacitor C começa descarregado e é carregado por um resistor R até a tensão V da fonte. A fonte entrega no total a energia \\(C \\cdot V^{2}\\), e o capacitor guarda \\(W = \\frac{1}{2} \\cdot C \\cdot V^{2}\\). Quanto de energia foi dissipado (virou calor) no resistor durante essa carga completa?", ["zero", "igual à energia guardada no capacitor (\\(\\frac{1}{2}CV^{2}\\))", "o dobro da guardada (\\(2 \\cdot \\frac{1}{2}CV^{2}\\))", "metade da guardada (\\(\\frac{1}{4}CV^{2}\\))"], 1, "\\(\\text{dissipada} = \\text{entregue} - \\text{guardada} = CV^{2} - \\frac{1}{2}CV^{2} = \\frac{1}{2}CV^{2}\\), igual à guardada no capacitor. Isso vale para qualquer valor de R."]
     ],
     interpolacao: [
-      ["Na interpolação quadrática de Lagrange com três pontos (x0, y0), (x1, y1) e (x2, y2), os polinômios base têm denominadores como (x0 − x1)(x0 − x2). Por que o método exige que x0, x1 e x2 sejam diferentes entre si?", ["para o gráfico ficar bonito", "porque, se dois x forem iguais, um denominador vira zero e a divisão fica impossível", "porque o Python não aceita números repetidos", "não exige: x iguais funcionam normalmente"], 1, "Se xi = xj, o termo (xi − xj) = 0 aparece no denominador e a divisão por zero torna o cálculo impossível (o sistema fica singular)."],
-      ["Queremos a parábola P(x) = a·x² + b·x + c que passa pelos pontos (0, 1), (1, 3) e (2, 7). Substitua cada ponto em P(x) (ou teste cada alternativa) e escolha a que satisfaz os três: P(0) = 1, P(1) = 3 e P(2) = 7.", ["P(x) = x² + x + 1", "P(x) = 2x + 1", "P(x) = x² + 2", "P(x) = 3x² − x + 1"], 0, "Testando x² + x + 1: P(0) = 1, P(1) = 1 + 1 + 1 = 3, P(2) = 4 + 2 + 1 = 7. As outras falham em pelo menos um ponto."],
-      ["A parábola que passa pelos pontos (0, 1), (1, 3) e (2, 7) é P(x) = x² + x + 1. Use-a para estimar o valor da função em x = 1,5, ou seja, calcule P(1,5).", ["4,25", "4,75", "5,0", "5,25"], 1, "P(1,5) = 1,5² + 1,5 + 1 = 2,25 + 1,5 + 1 = 4,75."],
-      ["O erro da interpolação quadrática é E(x) = f'''(ξ)/3! · (x − x0)(x − x1)(x − x2). Observando o produto (x − x0)(x − x1)(x − x2), em qual região o erro tende a ser maior?", ["exatamente nos pontos dados", "no meio do intervalo entre os pontos", "fora do intervalo dos pontos (extrapolação)", "em lugar nenhum: o erro é sempre zero"], 2, "Nos pontos dados o produto é zero. Fora do intervalo, todos os fatores crescem juntos e o erro aumenta rápido: por isso extrapolar é arriscado."]
+      ["Na interpolação quadrática de Lagrange com três pontos \\((x_0, y_0)\\), \\((x_1, y_1)\\) e \\((x_2, y_2)\\), os polinômios base têm denominadores como \\((x_0 - x_1)(x_0 - x_2)\\). Por que o método exige que \\(x_0\\), \\(x_1\\) e \\(x_2\\) sejam diferentes entre si?", ["para o gráfico ficar bonito", "porque, se dois x forem iguais, um denominador vira zero e a divisão fica impossível", "porque o Python não aceita números repetidos", "não exige: x iguais funcionam normalmente"], 1, "Se \\(x_i = x_j\\), o termo \\((x_i - x_j) = 0\\) aparece no denominador e a divisão por zero torna o cálculo impossível (o sistema fica singular)."],
+      ["Queremos a parábola \\(P(x) = a \\cdot x^{2} + b \\cdot x + c\\) que passa pelos pontos \\((0, 1)\\), \\((1, 3)\\) e \\((2, 7)\\). Substitua cada ponto em \\(P(x)\\) (ou teste cada alternativa) e escolha a que satisfaz os três: \\(P(0) = 1\\), \\(P(1) = 3\\) e \\(P(2) = 7\\).", ["\\(P(x) = x^{2} + x + 1\\)", "\\(P(x) = 2x + 1\\)", "\\(P(x) = x^{2} + 2\\)", "\\(P(x) = 3x^{2} - x + 1\\)"], 0, "Testando \\(x^{2} + x + 1\\): \\(P(0) = 1\\), \\(P(1) = 1 + 1 + 1 = 3\\), \\(P(2) = 4 + 2 + 1 = 7\\). As outras falham em pelo menos um ponto."],
+      ["A parábola que passa pelos pontos \\((0, 1)\\), \\((1, 3)\\) e \\((2, 7)\\) é \\(P(x) = x^{2} + x + 1\\). Use-a para estimar o valor da função em \\(x = 1{,}5\\), ou seja, calcule \\(P(1{,}5)\\).", ["4,25", "4,75", "5,0", "5,25"], 1, "\\(P(1{,}5) = 1{,}5^{2} + 1{,}5 + 1 = 2{,}25 + 1{,}5 + 1 = 4{,}75\\)."],
+      ["O erro da interpolação quadrática é \\(E(x) = \\frac{f'''(\\xi)}{3!} \\cdot (x - x_0)(x - x_1)(x - x_2)\\). Observando o produto \\((x - x_0)(x - x_1)(x - x_2)\\), em qual região o erro tende a ser maior?", ["exatamente nos pontos dados", "no meio do intervalo entre os pontos", "fora do intervalo dos pontos (extrapolação)", "em lugar nenhum: o erro é sempre zero"], 2, "Nos pontos dados o produto é zero. Fora do intervalo, todos os fatores crescem juntos e o erro aumenta rápido: por isso extrapolar é arriscado."]
     ],
     motor: [
-      ["Um motor de indução trifásico tem 4 polos e é ligado à rede de 60 Hz. A velocidade do campo girante (velocidade síncrona) é n_s = 120 · f / p, com f em hertz e p o número de polos. Qual é n_s em rpm?", ["900 rpm", "1200 rpm", "1800 rpm", "3600 rpm"], 2, "n_s = 120 · 60 / 4 = 7200 / 4 = 1800 rpm."],
-      ["O mesmo motor de 4 polos em 60 Hz (velocidade síncrona n_s = 1800 rpm) gira, em carga, a n = 1746 rpm. O escorregamento é s = (n_s − n) / n_s. Quanto vale s, em porcentagem?", ["0,3%", "3%", "5,4%", "30%"], 1, "s = (1800 − 1746) / 1800 = 54 / 1800 = 0,03 = 3%."],
-      ["Num motor de indução, a frequência das correntes induzidas no rotor é f_r = s · f, em que s é o escorregamento (em decimal) e f a frequência da rede. Com s = 3% (0,03) e rede de 60 Hz, qual é f_r?", ["0,18 Hz", "1,8 Hz", "18 Hz", "60 Hz"], 1, "f_r = 0,03 · 60 = 1,8 Hz."],
-      ["A potência que atravessa o entreferro (do estator para o rotor) de um motor é P_ef = 10 kW, e o escorregamento é s = 4%. A parte que vira perda Joule (calor) no rotor é P_Cu2 = s · P_ef. Quanto vale essa perda?", ["40 W", "400 W", "4 kW", "9,6 kW"], 1, "P_Cu2 = 0,04 · 10 000 W = 400 W. Os outros (1 − s) · P_ef = 9,6 kW viram potência mecânica."],
-      ["O torque de um motor de indução é aproximadamente proporcional ao quadrado da tensão de alimentação (T ∝ V²). Se a tensão da rede cair 10% (ficar em 90% do valor nominal), o torque disponível fica em cerca de quantos por cento do nominal?", ["90%", "81%", "70%", "100%"], 1, "T ∝ V²: (0,9)² = 0,81, ou seja, cerca de 81% do torque nominal."],
+      ["Um motor de indução trifásico tem 4 polos e é ligado à rede de 60 Hz. A velocidade do campo girante (velocidade síncrona) é \\(n_s = \\frac{120 \\cdot f}{p}\\), com \\(f\\) em hertz e \\(p\\) o número de polos. Qual é \\(n_s\\) em rpm?", ["900 rpm", "1200 rpm", "1800 rpm", "3600 rpm"], 2, "\\(n_s = \\frac{120 \\cdot 60}{4} = \\frac{7200}{4} = 1800\\,\\text{rpm}\\)."],
+      ["O mesmo motor de 4 polos em 60 Hz (velocidade síncrona \\(n_s = 1800\\,\\text{rpm}\\)) gira, em carga, a \\(n = 1746\\,\\text{rpm}\\). O escorregamento é \\(s = \\frac{n_s - n}{n_s}\\). Quanto vale \\(s\\), em porcentagem?", ["0,3%", "3%", "5,4%", "30%"], 1, "\\(s = \\frac{1800 - 1746}{1800} = \\frac{54}{1800} = 0{,}03 = 3\\%\\)."],
+      ["Num motor de indução, a frequência das correntes induzidas no rotor é \\(f_r = s \\cdot f\\), em que \\(s\\) é o escorregamento (em decimal) e \\(f\\) a frequência da rede. Com \\(s = 3\\%\\) (0,03) e rede de 60 Hz, qual é \\(f_r\\)?", ["0,18 Hz", "1,8 Hz", "18 Hz", "60 Hz"], 1, "\\(f_r = 0{,}03 \\cdot 60 = 1{,}8\\,\\text{Hz}\\)."],
+      ["A potência que atravessa o entreferro (do estator para o rotor) de um motor é \\(P_{\\text{ef}} = 10\\,\\text{kW}\\), e o escorregamento é \\(s = 4\\%\\). A parte que vira perda Joule (calor) no rotor é \\(P_{\\text{Cu2}} = s \\cdot P_{\\text{ef}}\\). Quanto vale essa perda?", ["40 W", "400 W", "4 kW", "9,6 kW"], 1, "\\(P_{\\text{Cu2}} = 0{,}04 \\cdot 10\\,000\\,\\text{W} = 400\\,\\text{W}\\). Os outros \\((1 - s) \\cdot P_{\\text{ef}} = 9{,}6\\,\\text{kW}\\) viram potência mecânica."],
+      ["O torque de um motor de indução é aproximadamente proporcional ao quadrado da tensão de alimentação (\\(T \\propto V^{2}\\)). Se a tensão da rede cair 10% (ficar em 90% do valor nominal), o torque disponível fica em cerca de quantos por cento do nominal?", ["90%", "81%", "70%", "100%"], 1, "\\(T \\propto V^{2}\\): \\((0{,}9)^{2} = 0{,}81\\), ou seja, cerca de 81% do torque nominal."],
       ["O núcleo do estator e do rotor é feito de chapas finas de aço-silício, isoladas umas das outras, em vez de um bloco maciço de ferro. Qual é o principal motivo dessa construção?", ["aumentar o peso do motor", "reduzir as correntes parasitas (de Foucault) e as perdas no ferro", "isolar eletricamente o eixo", "aumentar o escorregamento"], 1, "O campo variável induz correntes parasitas no ferro. Chapas finas e isoladas cortam o caminho dessas correntes e reduzem o aquecimento."],
-      ["Um motor entrega 7,5 kW de potência mecânica no eixo e tem rendimento η = 90% (0,9). O rendimento é η = P_saída / P_entrada, logo P_entrada = P_saída / η. Quanta potência elétrica o motor absorve da rede?", ["6,75 kW", "7,5 kW", "8,33 kW", "9,0 kW"], 2, "P_entrada = 7,5 / 0,9 ≈ 8,33 kW. A diferença, cerca de 0,83 kW, vira calor (perdas)."],
-      ["Na partida estrela-triângulo, o motor arranca ligado em estrela (cada bobina recebe a tensão de linha dividida por √3) e depois passa para triângulo. Em relação à partida direta em triângulo, a corrente de partida puxada da linha cai para cerca de quanto?", ["1/√3 (≈ 58%)", "1/3 (≈ 33%)", "1/2 (50%)", "não muda"], 1, "A tensão por bobina cai √3 vezes e a ligação em estrela também reduz a corrente de linha em √3: no total, √3 · √3 = 3. Corrente e torque de partida caem para 1/3."],
+      ["Um motor entrega 7,5 kW de potência mecânica no eixo e tem rendimento \\(\\eta = 90\\%\\) (0,9). O rendimento é \\(\\eta = \\frac{P_{\\text{saída}}}{P_{\\text{entrada}}}\\), logo \\(P_{\\text{entrada}} = \\frac{P_{\\text{saída}}}{\\eta}\\). Quanta potência elétrica o motor absorve da rede?", ["6,75 kW", "7,5 kW", "8,33 kW", "9,0 kW"], 2, "\\(P_{\\text{entrada}} = \\frac{7{,}5}{0{,}9} \\approx 8{,}33\\,\\text{kW}\\). A diferença, cerca de 0,83 kW, vira calor (perdas)."],
+      ["Na partida estrela-triângulo, o motor arranca ligado em estrela (cada bobina recebe a tensão de linha dividida por \\(\\sqrt{3}\\)) e depois passa para triângulo. Em relação à partida direta em triângulo, a corrente de partida puxada da linha cai para cerca de quanto?", ["\\(\\frac{1}{\\sqrt{3}}\\) (≈ 58%)", "\\(\\frac{1}{3}\\) (≈ 33%)", "\\(\\frac{1}{2}\\) (50%)", "não muda"], 1, "A tensão por bobina cai \\(\\sqrt{3}\\) vezes e a ligação em estrela também reduz a corrente de linha em \\(\\sqrt{3}\\): no total, \\(\\sqrt{3} \\cdot \\sqrt{3} = 3\\). Corrente e torque de partida caem para \\(\\frac{1}{3}\\)."],
       ["Os motores têm classes de isolamento que indicam a temperatura máxima que o isolamento das bobinas suporta no ponto mais quente (norma IEC 60085: A, E, B, F, H). Qual é a temperatura máxima da classe F?", ["105 °C", "130 °C", "155 °C", "180 °C"], 2, "Pela IEC 60085: A = 105 °C, E = 120 °C, B = 130 °C, F = 155 °C, H = 180 °C."]
     ],
     arduino: [
-      ["Um LED vermelho tem queda de tensão V_f = 2 V e deve operar com 15 mA (0,015 A). Ele será ligado a um pino de 5 V do Arduino, com um resistor em série para limitar a corrente. O resistor é R = (V_cc − V_f) / I. Qual é o valor mínimo de R?", ["67 Ω", "133 Ω", "200 Ω", "333 Ω"], 2, "R = (5 − 2) / 0,015 = 3 / 0,015 = 200 Ω."],
-      ["O sensor ultrassônico HC-SR04 mede o tempo de ida e volta do som até o objeto. Na prática, a distância em centímetros é d (cm) ≈ t (µs) / 58. Se o eco demorou 1160 µs, a que distância está o objeto?", ["10 cm", "20 cm", "40 cm", "58 cm"], 1, "d ≈ 1160 / 58 = 20 cm. O 58 já inclui a velocidade do som (≈ 343 m/s) e a divisão por 2 da ida e volta."],
+      ["Um LED vermelho tem queda de tensão \\(V_f = 2\\,\\text{V}\\) e deve operar com 15 mA (0,015 A). Ele será ligado a um pino de 5 V do Arduino, com um resistor em série para limitar a corrente. O resistor é \\(R = \\frac{V_{\\text{cc}} - V_f}{I}\\). Qual é o valor mínimo de \\(R\\)?", ["67 Ω", "133 Ω", "200 Ω", "333 Ω"], 2, "\\(R = \\frac{5 - 2}{0{,}015} = \\frac{3}{0{,}015} = 200\\,\\Omega\\)."],
+      ["O sensor ultrassônico HC-SR04 mede o tempo de ida e volta do som até o objeto. Na prática, a distância em centímetros é \\(d\\,(\\text{cm}) \\approx \\frac{t\\,(\\mu\\text{s})}{58}\\). Se o eco demorou 1160 µs, a que distância está o objeto?", ["10 cm", "20 cm", "40 cm", "58 cm"], 1, "\\(d \\approx \\frac{1160}{58} = 20\\,\\text{cm}\\). O 58 já inclui a velocidade do som (≈ 343 m/s) e a divisão por 2 da ida e volta."],
       ["Todo programa (sketch) do Arduino tem duas funções principais: uma roda uma única vez quando a placa liga ou reinicia (para configurar pinos e comunicação) e a outra repete sem parar. Qual é a função que roda apenas uma vez?", ["loop()", "setup()", "main()", "start()"], 1, "setup() roda uma vez e configura; loop() repete a lógica principal para sempre."],
-      ["No Arduino Uno (pinos de 5 V), analogWrite(pino, valor) gera um sinal PWM em que o valor vai de 0 (sempre desligado, 0 V) a 255 (sempre ligado, 5 V). A tensão média é aproximadamente 5 V · valor / 255. Com analogWrite(pino, 128), qual é a tensão média?", ["0 V", "≈ 2,5 V", "5 V", "128 V"], 1, "5 V · 128 / 255 ≈ 2,5 V: o pino fica ligado cerca de 50% do tempo."]
+      ["No Arduino Uno (pinos de 5 V), analogWrite(pino, valor) gera um sinal PWM em que o valor vai de 0 (sempre desligado, 0 V) a 255 (sempre ligado, 5 V). A tensão média é aproximadamente \\(\\frac{5\\,\\text{V} \\cdot \\text{valor}}{255}\\). Com analogWrite(pino, 128), qual é a tensão média?", ["0 V", "≈ 2,5 V", "5 V", "128 V"], 1, "\\(\\frac{5\\,\\text{V} \\cdot 128}{255} \\approx 2{,}5\\,\\text{V}\\): o pino fica ligado cerca de 50% do tempo."]
     ]
   };
 
+  /* Fórmulas em TeX (KaTeX) viram texto simples para aria-label e avisos falados */
+  function semTeX(t) {
+    if (window.EEMat && EEMat.texto) return EEMat.texto(t);
+    return String(t).replace(/\\[()[\]]/g, "").replace(/\\frac\{([^{}]*)\}\{([^{}]*)\}/g, "$1/$2").replace(/\\text\{([^{}]*)\}/g, "$1")
+      .replace(/\{,\}/g, ",").replace(/\\[,;!]/g, " ").replace(/\\cdot/g, "·").replace(/\\[a-zA-Z]+/g, "").replace(/[{}]/g, "").replace(/\s+/g, " ").trim();
+  }
   function $(s, r) { return (r || document).querySelector(s); }
   function $$(s, r) { return [].slice.call((r || document).querySelectorAll(s)); }
   function h(tag, attrs, html) {
@@ -210,7 +216,7 @@
       var d = DECKS[atual], c = d.cards[ordem[pos]];
       card.classList.remove("is-flip"); bk.setAttribute("aria-hidden", "true"); fr.removeAttribute("aria-hidden");
       tagF.textContent = d.nome; q.textContent = c[0]; a.textContent = c[1];
-      card.setAttribute("aria-label", "Flash card " + (pos + 1) + " de " + ordem.length + ": " + c[0] + ". Ative para ver a resposta.");
+      card.setAttribute("aria-label", "Flash card " + (pos + 1) + " de " + ordem.length + ": " + semTeX(c[0]) + ". Ative para ver a resposta.");
       var cx = caixas(), dom = 0; d.cards.forEach(function (_, i) { if ((cx[i] || 0) >= 2) dom++; });
       cont.textContent = "Card " + (pos + 1) + " de " + ordem.length + " · dominados: " + dom + " de " + ordem.length;
     }
@@ -218,8 +224,8 @@
       var on = card.classList.toggle("is-flip");
       var c = DECKS[atual].cards[ordem[pos]];
       bk.setAttribute("aria-hidden", on ? "false" : "true");
-      if (on) { fr.setAttribute("aria-hidden", "true"); live.textContent = "Resposta: " + c[1]; card.setAttribute("aria-label", "Resposta: " + c[1] + ". Ative para voltar à pergunta."); }
-      else { fr.removeAttribute("aria-hidden"); live.textContent = ""; card.setAttribute("aria-label", "Pergunta: " + c[0]); }
+      if (on) { fr.setAttribute("aria-hidden", "true"); live.textContent = "Resposta: " + semTeX(c[1]); card.setAttribute("aria-label", "Resposta: " + semTeX(c[1]) + ". Ative para voltar à pergunta."); }
+      else { fr.removeAttribute("aria-hidden"); live.textContent = ""; card.setAttribute("aria-label", "Pergunta: " + semTeX(c[0])); }
     }
     function marca(ok) {
       var cx = caixas(), i = ordem[pos];

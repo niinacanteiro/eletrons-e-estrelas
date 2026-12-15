@@ -21,8 +21,19 @@
 .ee-theory ul,.ee-theory ol{padding-left:1.3em}
 .ee-theory li{margin:4px 0}
 .ee-theory abbr{text-decoration:underline dotted}
-.ee-eq{display:block;margin:14px 0;padding:14px 18px;border-radius:12px;background:rgba(243,210,122,.06);border-left:3px solid #f3d27a;font:500 1.02rem/1.6 "Geist Mono",ui-monospace,Menlo,Consolas,monospace;overflow-x:auto;white-space:nowrap}
+.ee-eq{display:block;min-width:0;max-width:100%;box-sizing:border-box;margin:14px 0;padding:8px 18px 12px;border-radius:12px;background:rgba(243,210,122,.06);border-left:3px solid #f3d27a;font-size:1.02rem;line-height:1.6}
 .ee-eq small{display:block;white-space:normal;font-family:var(--sans,system-ui);font-weight:400;font-size:.85rem;opacity:.8;margin-top:4px}
+/* Fórmulas (KaTeX): uma por equação; lado a lado no computador, empilhadas no celular, cada uma com rolagem própria */
+.katex{font-size:1.1em;letter-spacing:normal;word-spacing:normal;text-transform:none;font-style:normal}
+.katex .ee-pont{font-size:.91em}
+.ee-eq__row{display:flex;flex-wrap:wrap;align-items:center;column-gap:2.4em;row-gap:0}
+.ee-eq__m{display:block;flex:0 1 auto;min-width:0;max-width:100%;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.ee-eq__m .katex-display,.x-eq__line .katex-display{margin:0;padding:.45em 2px;text-align:left}
+.ee-eq__m .katex-display>.katex,.x-eq__line .katex-display>.katex{text-align:left}
+.ee-eq__m .katex,.x-eq__line .katex{font-size:1.18em}
+.ee-eq small .ee-eq__m .katex{font-size:1.3em}
+.ee-eq__m:focus-visible{outline:2px solid #f3d27a;outline-offset:2px;border-radius:6px}
+@media (max-width:640px){.ee-eq{padding:6px 14px 10px}.ee-eq__row{flex-direction:column;align-items:stretch}.ee-eq__m{width:100%}}
 .ee-ex{margin:16px 0;padding:14px 18px;border-radius:12px;border:1px dashed rgba(255,255,255,.18);background:rgba(255,255,255,.03)}
 .ee-ex>p:first-child{margin-top:0;font-weight:600;color:#f3d27a}
 .ee-note{font-size:.85rem;opacity:.75}

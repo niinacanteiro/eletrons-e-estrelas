@@ -367,19 +367,39 @@
     return melhor || cand[0] || doc.querySelector('main');
   }
 
+  /* Texto falado de uma fórmula: usa o TeX guardado pelo KaTeX na anotação */
+  function falaFormula(k) {
+    var an = k.querySelector('annotation[encoding="application/x-tex"]');
+    var tex = an ? an.textContent : '';
+    var f = tex && window.EEMat ? window.EEMat.falaTeX(tex) : tex;
+    return (f || '').trim();
+  }
+
   /* Junta o texto visível de um elemento, ignorando o que é decorativo ou oculto */
   function textoVisivel(el) {
     var partes = [];
-    var walker = doc.createTreeWalker(el, NodeFilter.SHOW_TEXT, {
+    var walker = doc.createTreeWalker(el, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT, {
       acceptNode: function (n) {
+        /* Fórmula (KaTeX): lê a versão falada, montada a partir do TeX, e não o texto escondido do MathML */
+        if (n.nodeType === 1) {
+          if (!n.classList.contains('katex')) return NodeFilter.FILTER_SKIP;
+          if (n.closest('script, style, svg, canvas, pre, code, [aria-hidden="true"], [hidden], .a11y-painel')) return NodeFilter.FILTER_REJECT;
+          if (n.checkVisibility && !n.checkVisibility({ checkVisibilityCSS: true })) return NodeFilter.FILTER_REJECT;
+          return NodeFilter.FILTER_ACCEPT;
+        }
         var p = n.parentElement;
         if (!p || !n.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+        if (p.closest('.katex')) return NodeFilter.FILTER_REJECT;
         if (p.closest('script, style, svg, canvas, pre, code, [aria-hidden="true"], [hidden], .a11y-painel')) return NodeFilter.FILTER_REJECT;
         if (p.checkVisibility && !p.checkVisibility({ checkVisibilityCSS: true }) && !p.closest('.a11y-sr')) return NodeFilter.FILTER_REJECT;
         return NodeFilter.FILTER_ACCEPT;
       }
     });
-    while (walker.nextNode()) partes.push(walker.currentNode.nodeValue.trim());
+    while (walker.nextNode()) {
+      var no = walker.currentNode;
+      if (no.nodeType === 1) partes.push(falaFormula(no));
+      else partes.push(no.nodeValue.trim());
+    }
     return partes.join(' ').replace(/\s+/g, ' ').trim();
   }
 

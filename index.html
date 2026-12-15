@@ -27,7 +27,7 @@
     <meta name="color-scheme" content="dark" />
     <meta name="theme-color" content="#000000" />
     <!-- Acessibilidade: carregado cedo para aplicar as preferências salvas antes da página aparecer -->
-    <script src="acessibilidade.js?v=2"></script>
+    <script src="acessibilidade.js?v=3"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -49,12 +49,10 @@
       .x-eq__line {
         margin: 0;
         font: var(--type-heading);
-        font-family: "Times New Roman", Georgia, serif;
-        font-style: italic;
         color: var(--text-primary);
         overflow-x: auto;
+        overflow-y: hidden;
       }
-      .x-eq__line .up { font-style: normal; }
       .x-eq__label {
         margin: 0;
         font: var(--type-caption);
@@ -415,8 +413,9 @@ pre.x-code.has-bar{border-radius:0 0 12px 12px;margin-top:0!important}
 .av-rec input{accent-color:#f3d27a}
 @media (prefers-reduced-motion:reduce){#av-btn{animation:none}}
 </style>
-    <link rel="stylesheet" href="acessibilidade.css?v=2" />
-    <link rel="stylesheet" href="estudo.css?v=2" />
+    <link rel="stylesheet" href="katex/katex.min.css?v=0.16.47" />
+    <link rel="stylesheet" href="acessibilidade.css?v=3" />
+    <link rel="stylesheet" href="estudo.css?v=3" />
 </head>
   <body>
 <a class="a11y-pular" href="#conteudo">Pular para o conteúdo</a>
@@ -498,29 +497,29 @@ pre.x-code.has-bar{border-radius:0 0 12px 12px;margin-top:0!important}
           </div>
           <div class="ee-theory prose">
             <h3>1. Carga e corrente</h3>
-            <p>A carga elétrica é uma propriedade da matéria: o elétron carrega −1,602 × 10⁻¹⁹ C e o próton a mesma quantidade, positiva. Num fio metálico, os elétrons livres vagueiam ao acaso; quando aplicamos uma tensão, eles ganham um arrasto lento e coletivo numa direção. A <strong>corrente</strong> mede quanta carga atravessa uma seção do condutor por unidade de tempo:</p>
-            <span class="ee-eq">i = dq / dt <small>Unidade: ampère (A) = 1 coulomb por segundo. Por convenção histórica, o sentido da corrente é o do movimento de cargas positivas, oposto ao dos elétrons.</small></span>
+            <p>A carga elétrica é uma propriedade da matéria: o elétron carrega \(-1{,}602 \times 10^{-19}\,\text{C}\) e o próton a mesma quantidade, positiva. Num fio metálico, os elétrons livres vagueiam ao acaso; quando aplicamos uma tensão, eles ganham um arrasto lento e coletivo numa direção. A <strong>corrente</strong> mede quanta carga atravessa uma seção do condutor por unidade de tempo:</p>
+            <span class="ee-eq"><span class="ee-eq__row"><span class="ee-eq__m">\[i = \frac{dq}{dt}\]</span></span><small>Unidade: ampère (A) = 1 coulomb por segundo. Por convenção histórica, o sentido da corrente é o do movimento de cargas positivas, oposto ao dos elétrons.</small></span>
             <h3>2. Tensão: energia por carga</h3>
             <p>A <strong>tensão</strong> (ou diferença de potencial) entre dois pontos é o trabalho necessário para mover uma unidade de carga entre eles. Uma pilha de 1,5 V entrega 1,5 J a cada coulomb que passa por ela. É a analogia da altura da água numa caixa-d'água: o desnível é que faz a água correr.</p>
-            <span class="ee-eq">v = dw / dq <small>Unidade: volt (V) = 1 joule por coulomb.</small></span>
+            <span class="ee-eq"><span class="ee-eq__row"><span class="ee-eq__m">\[v = \frac{dw}{dq}\]</span></span><small>Unidade: volt (V) = 1 joule por coulomb.</small></span>
             <h3>3. Potência e energia</h3>
             <p>Multiplicando as duas definições, a potência de qualquer elemento é simplesmente tensão vezes corrente. Na <strong>convenção passiva</strong> (a corrente entra pelo terminal +), potência positiva significa que o elemento absorve energia; negativa, que fornece. Num circuito isolado, a soma das potências é sempre zero: é a conservação de energia em ação.</p>
-            <span class="ee-eq">p = v · i &nbsp;&nbsp;·&nbsp;&nbsp; w = ∫ p dt <small>A conta de luz cobra energia em kWh: 1 kWh = 3,6 × 10⁶ J.</small></span>
+            <span class="ee-eq"><span class="ee-eq__row"><span class="ee-eq__m">\[p = v \cdot i\]</span><span class="ee-eq__m">\[w = \int p\,dt\]</span></span><small>A conta de luz cobra energia em kWh: \(1\,\text{kWh} = 3{,}6 \times 10^{6}\,\text{J}\).</small></span>
             <h3>4. Lei de Ohm e resistência</h3>
             <p>Em muitos materiais, a corrente é proporcional à tensão aplicada; a constante de proporcionalidade é a <strong>resistência</strong>. Fisicamente, ela vem das colisões dos elétrons com a rede cristalina, que convertem energia elétrica em calor (efeito Joule). Depende do material (resistividade ρ) e da geometria do condutor:</p>
-            <span class="ee-eq">v = R · i &nbsp;&nbsp;·&nbsp;&nbsp; R = ρ · L / A &nbsp;&nbsp;·&nbsp;&nbsp; p = R · i² = v² / R <small>Cobre a 20 °C: ρ ≈ 1,72 × 10⁻⁸ Ω·m. Por isso fios longos e finos esquentam mais.</small></span>
+            <span class="ee-eq"><span class="ee-eq__row"><span class="ee-eq__m">\[v = R \cdot i\]</span><span class="ee-eq__m">\[R = \frac{\rho \cdot L}{A}\]</span><span class="ee-eq__m">\[p = R \cdot i^{2} = \frac{v^{2}}{R}\]</span></span><small>Cobre a 20 °C: \(\rho \approx 1{,}72 \times 10^{-8}\,\Omega \cdot \text{m}\). Por isso fios longos e finos esquentam mais.</small></span>
             <h3>5. Leis de Kirchhoff</h3>
             <p>Gustav Kirchhoff traduziu duas leis de conservação para a linguagem dos circuitos:</p>
             <ul>
-              <li><strong>Lei das Correntes (LKC):</strong> a soma das correntes que entram num nó é igual à soma das que saem (Σ i = 0). Carga não se cria nem se acumula num ponto de ligação.</li>
-              <li><strong>Lei das Tensões (LKT):</strong> ao percorrer qualquer malha fechada, a soma algébrica das tensões é zero (Σ v = 0). Uma carga que dá a volta completa volta ao mesmo potencial.</li>
+              <li><strong>Lei das Correntes (LKC):</strong> a soma das correntes que entram num nó é igual à soma das que saem (\(\sum i = 0\)). Carga não se cria nem se acumula num ponto de ligação.</li>
+              <li><strong>Lei das Tensões (LKT):</strong> ao percorrer qualquer malha fechada, a soma algébrica das tensões é zero (\(\sum v = 0\)). Uma carga que dá a volta completa volta ao mesmo potencial.</li>
             </ul>
             <h3>6. Associações e divisores</h3>
             <p>Em <strong>série</strong> a corrente é a mesma e as resistências se somam. Em <strong>paralelo</strong> a tensão é a mesma e as condutâncias (1/R) se somam. Daí saem os divisores, usados o tempo todo para ler sensores no Arduino:</p>
-            <span class="ee-eq">Série: Req = R1 + R2 &nbsp;&nbsp;·&nbsp;&nbsp; Paralelo: Req = R1·R2 / (R1 + R2) &nbsp;&nbsp;·&nbsp;&nbsp; V2 = V · R2 / (R1 + R2)</span>
+            <span class="ee-eq"><span class="ee-eq__row"><span class="ee-eq__m">\[\text{Série: } R_{\text{eq}} = R_1 + R_2\]</span><span class="ee-eq__m">\[\text{Paralelo: } R_{\text{eq}} = \frac{R_1 \cdot R_2}{R_1 + R_2}\]</span><span class="ee-eq__m">\[V_2 = V \cdot \frac{R_2}{R_1 + R_2}\]</span></span></span>
             <div class="ee-ex">
               <p>Exemplo resolvido</p>
-              <p>Uma fonte de 12 V alimenta R1 = 4 kΩ em série com R2 = 8 kΩ. A resistência total é 12 kΩ, logo i = 12/12 000 = 1 mA. Pela Lei de Ohm, V1 = 4 V e V2 = 8 V; somando, 12 V, exatamente como exige a LKT. A potência total é p = 12 · 0,001 = 12 mW.</p>
+              <p>Uma fonte de 12 V alimenta \(R_1 = 4\,\text{k}\Omega\) em série com \(R_2 = 8\,\text{k}\Omega\). A resistência total é 12 kΩ, logo \(i = \frac{12}{12\,000} = 1\,\text{mA}\). Pela Lei de Ohm, \(V_1 = 4\,\text{V}\) e \(V_2 = 8\,\text{V}\); somando, 12 V, exatamente como exige a LKT. A potência total é \(p = 12 \cdot 0{,}001 = 12\,\text{mW}\).</p>
             </div>
           </div>
           <div class="ee-lab" id="dv-lab">
@@ -549,23 +548,23 @@ pre.x-code.has-bar{border-radius:0 0 12px 12px;margin-top:0!important}
           <div class="head">
             <p class="head__eyebrow">Módulo 2 · Circuitos elétricos</p>
             <h2>Circuito RC: como o capacitor carrega.</h2>
-            <p class="head__sub">A tensão sobe rápido no começo e desacelera, sempre no ritmo da constante de tempo τ.</p>
+            <p class="head__sub">A tensão sobe rápido no começo e desacelera, sempre no ritmo da constante de tempo \(\tau\).</p>
           </div>
-          <div class="x-eq" role="math" aria-label="v C de t igual a V s vezes 1 menos e elevado a menos t sobre RC; tau igual a RC">
+          <div class="x-eq">
             <p class="x-eq__label">Carga</p>
-            <p class="x-eq__line">v<sub>C</sub>(t) = V<sub>s</sub> <span class="up">(</span>1 − e<sup>−t/RC</sup><span class="up">)</span></p>
+            <p class="x-eq__line">\[v_C(t) = V_s\left(1 - e^{-t/RC}\right)\]</p>
             <p class="x-eq__label">Constante de tempo</p>
-            <p class="x-eq__line">τ = RC</p>
+            <p class="x-eq__line">\[\tau = RC\]</p>
           </div>
           <div class="x-lab" id="rc-lab">
             <p class="x-lab__title">Laboratório RC interativo</p>
             <div class="aside">
               <h3>Como usar</h3>
-              <p class="fineprint">Ajuste V<sub>s</sub>, R e C nos controles. Toque em <b>Carregar</b> para fechar a chave na fonte, em <b>Descarregar</b> para ligar o capacitor só ao resistor e em <b>Pausar</b> para congelar o tempo. Os elétrons andam mais rápido quanto maior a corrente.</p>
+              <p class="fineprint">Ajuste \(V_s\), \(R\) e \(C\) nos controles. Toque em <b>Carregar</b> para fechar a chave na fonte, em <b>Descarregar</b> para ligar o capacitor só ao resistor e em <b>Pausar</b> para congelar o tempo. Os elétrons andam mais rápido quanto maior a corrente.</p>
             </div>
             <div class="x-controls">
               <div class="x-field">
-                <div class="x-field__top"><label for="rc-vs">Tensão V<sub>s</sub></label> <output id="rc-vs-out" for="rc-vs">12 V</output></div>
+                <div class="x-field__top"><label for="rc-vs">Tensão \(V_s\)</label> <output id="rc-vs-out" for="rc-vs">12 V</output></div>
                 <input type="range" id="rc-vs" min="1" max="24" step="0.5" value="12" />
               </div>
               <div class="x-field">
@@ -611,45 +610,45 @@ pre.x-code.has-bar{border-radius:0 0 12px 12px;margin-top:0!important}
               <g id="rc-dots"></g>
             </svg>
             <section class="stats" aria-label="Medidas do circuito RC">
-              <div class="stat"><span class="stat__fig" id="rc-tau">1 s</span><span class="stat__label">τ = RC</span></div>
-              <div class="stat"><span class="stat__fig" id="rc-v">0,00 V</span><span class="stat__label">v<sub>C</sub></span></div>
+              <div class="stat"><span class="stat__fig" id="rc-tau">1 s</span><span class="stat__label">\(\tau = RC\)</span></div>
+              <div class="stat"><span class="stat__fig" id="rc-v">0,00 V</span><span class="stat__label">\(v_C\)</span></div>
               <div class="stat"><span class="stat__fig" id="rc-i">0 mA</span><span class="stat__label">Corrente i</span></div>
               <div class="stat"><span class="stat__fig" id="rc-pct">0%</span><span class="stat__label">Carregado</span></div>
             </section>
             <figure class="chart">
-              <figcaption class="chart__cap">v<sub>C</sub>(t) e i(t) ao vivo<small id="rc-cap">Tensão em V (eixo esquerdo), corrente em mA (eixo direito); tracejados em τ e 5τ</small></figcaption>
+              <figcaption class="chart__cap">\(v_C(t)\) e \(i(t)\) ao vivo<small id="rc-cap">Tensão em V (eixo esquerdo), corrente em mA (eixo direito); tracejados em \(\tau\) e \(5\tau\)</small></figcaption>
               <div class="chart__canvas"><canvas id="rc-chart" role="img" aria-label="Na carga, a tensão do capacitor sobe e a corrente cai exponencialmente; em τ a tensão chega a 63%, em 5τ a 99%"></canvas></div>
             </figure>
             <p class="fineprint" id="rc-speed">Animação em tempo real.</p>
           </div>
           <div class="steps">
             <article class="step">
-              <div class="step__intro"><p class="step__num">01</p><p class="step__eyebrow">t = τ</p></div>
+              <div class="step__intro"><p class="step__num">01</p><p class="step__eyebrow">\(t = \tau\)</p></div>
               <div>
                 <h3>Uma constante de tempo: ~63,2%</h3>
-                <p>Em t = τ, o capacitor atinge cerca de 63,2% de V<sub>s</sub>, porque 1 − e<sup>−1</sup> ≈ 0,632.</p>
+                <p>Em \(t = \tau\), o capacitor atinge cerca de 63,2% de \(V_s\), porque \(1 - e^{-1} \approx 0{,}632\).</p>
               </div>
             </article>
             <article class="step">
-              <div class="step__intro"><p class="step__num">02</p><p class="step__eyebrow">t = 5τ</p></div>
+              <div class="step__intro"><p class="step__num">02</p><p class="step__eyebrow">\(t = 5\tau\)</p></div>
               <div>
                 <h3>Cinco constantes: carregado</h3>
-                <p>Em 5τ o capacitor é considerado carregado: cerca de 99,3% de V<sub>s</sub>.</p>
+                <p>Em \(5\tau\) o capacitor é considerado carregado: cerca de 99,3% de \(V_s\).</p>
               </div>
             </article>
             <article class="step">
               <div class="step__intro"><p class="step__num">03</p><p class="step__eyebrow">Descarga</p></div>
               <div>
-                <h3>A descarga segue a mesma τ</h3>
-                <p>Sem a fonte, a tensão cai a partir de V<sub>0</sub>: <em>v<sub>C</sub>(t) = V<sub>0</sub> e<sup>−t/RC</sup></em>.</p>
+                <h3>A descarga segue a mesma \(\tau\)</h3>
+                <p>Sem a fonte, a tensão cai a partir de \(V_0\): <em>\(v_C(t) = V_0\,e^{-t/RC}\)</em>.</p>
               </div>
             </article>
             <article class="step">
               <div class="step__intro"><p class="step__num">04</p><p class="step__eyebrow">Exemplo</p></div>
               <div>
-                <h3>R = 10 kΩ, C = 100 µF → τ = 1 s</h3>
+                <h3>\(R = 10\,\text{k}\Omega\), \(C = 100\,\mu\text{F}\) → \(\tau = 1\,\text{s}\)</h3>
                 <ul class="step__pills"><li><b>1 s</b> até ~63,2%</li><li><b>5 s</b> até ~99,3%</li></ul>
-                <p>τ = 10 000 Ω × 0,0001 F = 1 s.</p>
+                <p>\(\tau = 10\,000\,\Omega \times 0{,}0001\,\text{F} = 1\,\text{s}\).</p>
               </div>
             </article>
           </div>
@@ -662,17 +661,17 @@ pre.x-code.has-bar{border-radius:0 0 12px 12px;margin-top:0!important}
             <div class="ee-more__in ee-theory">
               <h3>O capacitor</h3>
               <p>Um capacitor são duas placas condutoras separadas por um isolante (dielétrico). Ao ligar uma fonte, elétrons saem de uma placa e se acumulam na outra; surge um campo elétrico entre elas que guarda energia. A carga é proporcional à tensão, e a corrente depende de quão rápido a tensão varia:</p>
-              <span class="ee-eq">q = C · v &nbsp;&nbsp;·&nbsp;&nbsp; i = C · dv/dt &nbsp;&nbsp;·&nbsp;&nbsp; C = ε · A / d <small>C em farads (F). Placas maiores (A), mais próximas (d) e dielétricos melhores (ε) aumentam a capacitância.</small></span>
+              <span class="ee-eq"><span class="ee-eq__row"><span class="ee-eq__m">\[q = C \cdot v\]</span><span class="ee-eq__m">\[i = C \cdot \frac{dv}{dt}\]</span><span class="ee-eq__m">\[C = \frac{\varepsilon \cdot A}{d}\]</span></span><small>\(C\) em farads (F). Placas maiores (\(A\)), mais próximas (\(d\)) e dielétricos melhores (\(\varepsilon\)) aumentam a capacitância.</small></span>
               <h3>A equação diferencial</h3>
-              <p>Aplicando a LKT na malha fonte–resistor–capacitor durante a carga: V<sub>s</sub> = R·i + v<sub>C</sub>. Substituindo i = C·dv<sub>C</sub>/dt chegamos a uma equação diferencial linear de primeira ordem:</p>
-              <span class="ee-eq">R·C · dv<sub>C</sub>/dt + v<sub>C</sub> = V<sub>s</sub></span>
-              <p>Separando variáveis e integrando com v<sub>C</sub>(0) = 0, a solução é uma exponencial que se aproxima de V<sub>s</sub>. A corrente, por sua vez, começa em V<sub>s</sub>/R e decai a zero:</p>
-              <span class="ee-eq">v<sub>C</sub>(t) = V<sub>s</sub> (1 − e<sup>−t/τ</sup>) &nbsp;&nbsp;·&nbsp;&nbsp; i(t) = (V<sub>s</sub>/R) e<sup>−t/τ</sup> &nbsp;&nbsp;·&nbsp;&nbsp; τ = R·C</span>
+              <p>Aplicando a LKT na malha fonte–resistor–capacitor durante a carga: \(V_s = R \cdot i + v_C\). Substituindo \(i = C \cdot \frac{dv_C}{dt}\) chegamos a uma equação diferencial linear de primeira ordem:</p>
+              <span class="ee-eq"><span class="ee-eq__row"><span class="ee-eq__m">\[R \cdot C \cdot \frac{dv_C}{dt} + v_C = V_s\]</span></span></span>
+              <p>Separando variáveis e integrando com \(v_C(0) = 0\), a solução é uma exponencial que se aproxima de \(V_s\). A corrente, por sua vez, começa em \(\frac{V_s}{R}\) e decai a zero:</p>
+              <span class="ee-eq"><span class="ee-eq__row"><span class="ee-eq__m">\[v_C(t) = V_s\left(1 - e^{-t/\tau}\right)\]</span><span class="ee-eq__m">\[i(t) = \frac{V_s}{R}\,e^{-t/\tau}\]</span><span class="ee-eq__m">\[\tau = R \cdot C\]</span></span></span>
               <div class="ee-table-wrap"><table class="ee-table"><caption>Quanto o capacitor carrega a cada constante de tempo</caption>
                 <thead><tr><th scope="col">Tempo</th><th scope="col">1τ</th><th scope="col">2τ</th><th scope="col">3τ</th><th scope="col">4τ</th><th scope="col">5τ</th></tr></thead>
-                <tbody><tr><th scope="row">v<sub>C</sub> / V<sub>s</sub></th><td>63,2%</td><td>86,5%</td><td>95,0%</td><td>98,2%</td><td>99,3%</td></tr></tbody></table></div>
+                <tbody><tr><th scope="row">\(\dfrac{v_C}{V_s}\)</th><td>63,2%</td><td>86,5%</td><td>95,0%</td><td>98,2%</td><td>99,3%</td></tr></tbody></table></div>
               <h3>Descarga e energia</h3>
-              <p>Sem a fonte, o capacitor descarrega pelo resistor: v<sub>C</sub>(t) = V<sub>0</sub>·e<sup>−t/τ</sup>. A energia guardada é W = ½·C·V². Um resultado curioso: carregando um capacitor a partir do zero com fonte constante, a fonte entrega C·V², metade fica no capacitor e a outra metade vira calor no resistor, seja qual for o valor de R.</p>
+              <p>Sem a fonte, o capacitor descarrega pelo resistor: \(v_C(t) = V_0 \cdot e^{-t/\tau}\). A energia guardada é \(W = \frac{1}{2} \cdot C \cdot V^{2}\). Um resultado curioso: carregando um capacitor a partir do zero com fonte constante, a fonte entrega \(C \cdot V^{2}\), metade fica no capacitor e a outra metade vira calor no resistor, seja qual for o valor de R.</p>
               <h3>Onde isso aparece</h3>
               <p>Temporizadores (como o 555), filtros que suavizam a saída de retificadores, o “debounce” de botões no Arduino e até o aquecimento de um motor, que segue a mesma curva exponencial (veja o módulo do motor).</p>
             </div>
@@ -686,11 +685,11 @@ pre.x-code.has-bar{border-radius:0 0 12px 12px;margin-top:0!important}
             <h2>Interpolação quadrática: uma parábola por três pontos.</h2>
           </div>
           <div class="prose">
-            <p>Dados três pontos (x<sub>0</sub>, y<sub>0</sub>), (x<sub>1</sub>, y<sub>1</sub>) e (x<sub>2</sub>, y<sub>2</sub>), o polinômio de Lagrange passa exatamente pelos três. Cada L<sub>i</sub>(x) vale 1 em x<sub>i</sub> e 0 nos outros pontos.</p>
+            <p>Dados três pontos \((x_0, y_0)\), \((x_1, y_1)\) e \((x_2, y_2)\), o polinômio de Lagrange passa exatamente pelos três. Cada \(L_i(x)\) vale 1 em \(x_i\) e 0 nos outros pontos.</p>
           </div>
-          <div class="x-eq" role="math" aria-label="P de x igual à soma de y i vezes L i de x">
-            <p class="x-eq__line">P(x) = Σ<sub>i=0</sub><sup>2</sup> y<sub>i</sub> L<sub>i</sub>(x)</p>
-            <p class="x-eq__line">L<sub>i</sub>(x) = Π<sub>j≠i</sub> (x − x<sub>j</sub>) / (x<sub>i</sub> − x<sub>j</sub>)</p>
+          <div class="x-eq">
+            <p class="x-eq__line">\[P(x) = \sum_{i=0}^{2} y_i\,L_i(x)\]</p>
+            <p class="x-eq__line">\[L_i(x) = \prod_{j \neq i} \frac{x - x_j}{x_i - x_j}\]</p>
           </div>
           <pre class="x-code" tabindex="0" role="region" aria-label="Código Python: interpolação quadrática"><code>import numpy as np
 def interp_quadratica(xs, ys, x):
@@ -703,12 +702,12 @@ def interp_quadratica(xs, ys, x):
         total += ys[i] * L
     return total
 print(interp_quadratica([1, 2, 4], [1, 4, 16], 3))  # 9.0</code></pre>
-          <p class="fineprint">Os pontos estão em y = x², então P(3) = 9,0.</p>
+          <p class="fineprint">Os pontos estão em \(y = x^{2}\), então \(P(3) = 9{,}0\).</p>
           <div class="x-lab" id="ip-lab">
             <p class="x-lab__title">Playground de interpolação</p>
             <div class="aside">
               <h3>Como usar</h3>
-              <p class="fineprint">Arraste os três pontos brilhantes; a parábola de Lagrange se redesenha na hora. Passe o mouse ou toque no gráfico para ler P(x) naquele x.</p>
+              <p class="fineprint">Arraste os três pontos brilhantes; a parábola de Lagrange se redesenha na hora. Passe o mouse ou toque no gráfico para ler \(P(x)\) naquele \(x\).</p>
             </div>
             <svg class="x-svg x-pg" id="ip-svg" viewBox="0 0 420 280" role="img" aria-label="Gráfico com três pontos arrastáveis e a parábola que passa por eles. Para ajustar sem arrastar, use os campos logo abaixo.">
               <g id="ip-grid"></g>
@@ -726,7 +725,7 @@ print(interp_quadratica([1, 2, 4], [1, 4, 16], 3))  # 9.0</code></pre>
                 <fieldset><legend>Ponto 1</legend><label>x<input type="number" id="ip-p0x" step="0.1" min="0" max="6" inputmode="decimal" /></label><label>y<input type="number" id="ip-p0y" step="0.1" min="-4" max="20" inputmode="decimal" /></label></fieldset>
                 <fieldset><legend>Ponto 2</legend><label>x<input type="number" id="ip-p1x" step="0.1" min="0" max="6" inputmode="decimal" /></label><label>y<input type="number" id="ip-p1y" step="0.1" min="-4" max="20" inputmode="decimal" /></label></fieldset>
                 <fieldset><legend>Ponto 3</legend><label>x<input type="number" id="ip-p2x" step="0.1" min="0" max="6" inputmode="decimal" /></label><label>y<input type="number" id="ip-p2y" step="0.1" min="-4" max="20" inputmode="decimal" /></label></fieldset>
-                <fieldset><legend>Ler P(x)</legend><label>x<input type="number" id="ip-px-in" step="0.1" min="0" max="6" inputmode="decimal" /></label></fieldset>
+                <fieldset><legend>Ler \(P(x)\)</legend><label>x<input type="number" id="ip-px-in" step="0.1" min="0" max="6" inputmode="decimal" /></label></fieldset>
               </div>
               <p class="ip-dica" id="ip-dica">Use as setas ↑ e ↓ para mudar 0,1 por vez. Os valores de x ficam em ordem (ponto 1 &lt; ponto 2 &lt; ponto 3).</p>
             </details>
@@ -736,7 +735,7 @@ print(interp_quadratica([1, 2, 4], [1, 4, 16], 3))  # 9.0</code></pre>
               <div class="stat"><span class="stat__fig" id="ip-c">0,00</span><span class="stat__label">c</span></div>
               <div class="stat"><span class="stat__fig" id="ip-px">—</span><span class="stat__label" id="ip-px-label">P(x): toque no gráfico</span></div>
             </section>
-            <p class="x-status" id="ip-eq">P(x) = 1,00x² + 0,00x + 0,00</p>
+            <p class="x-status" id="ip-eq">\(P(x) = 1{,}00x^{2} + 0{,}00x + 0{,}00\)</p>
           </div>
           <div class="links">
             <a class="btn" href="https://github.com/niinacanteiro/Metodos_Computacionais" target="_blank" rel="noopener noreferrer">Fonte: Metodos_Computacionais no GitHub<span class="a11y-sr"> (abre em nova aba)</span></a>
@@ -747,13 +746,13 @@ print(interp_quadratica([1, 2, 4], [1, 4, 16], 3))  # 9.0</code></pre>
               <h3>Por que interpolar?</h3>
               <p>Em laboratório medimos valores em pontos isolados: a tensão a cada segundo, a temperatura a cada metro. Interpolar é estimar o que acontece entre esses pontos com uma função simples que passa exatamente por eles. Com três pontos de abscissas diferentes existe um, e só um, polinômio de grau até 2 que cumpre isso.</p>
               <h3>Caminho 1: sistema de Vandermonde</h3>
-              <p>Impondo P(x<sub>i</sub>) = y<sub>i</sub> para P(x) = a·x² + b·x + c, temos três equações lineares nas incógnitas a, b e c. A matriz do sistema tem linhas (x<sub>i</sub>², x<sub>i</sub>, 1); ela só é invertível se os x<sub>i</sub> forem distintos.</p>
+              <p>Impondo \(P(x_i) = y_i\) para \(P(x) = a \cdot x^{2} + b \cdot x + c\), temos três equações lineares nas incógnitas \(a\), \(b\) e \(c\). A matriz do sistema tem linhas \((x_i^{2},\ x_i,\ 1)\); ela só é invertível se os \(x_i\) forem distintos.</p>
               <h3>Caminho 2: forma de Lagrange</h3>
-              <p>Montamos três polinômios “base”, cada um valendo 1 no seu ponto e 0 nos outros dois, e somamos com os pesos y<sub>i</sub>:</p>
-              <span class="ee-eq">P(x) = y<sub>0</sub>·L<sub>0</sub>(x) + y<sub>1</sub>·L<sub>1</sub>(x) + y<sub>2</sub>·L<sub>2</sub>(x) &nbsp;&nbsp; com &nbsp;&nbsp; L<sub>0</sub>(x) = (x−x<sub>1</sub>)(x−x<sub>2</sub>) / [(x<sub>0</sub>−x<sub>1</sub>)(x<sub>0</sub>−x<sub>2</sub>)]</span>
+              <p>Montamos três polinômios “base”, cada um valendo 1 no seu ponto e 0 nos outros dois, e somamos com os pesos \(y_i\):</p>
+              <span class="ee-eq"><span class="ee-eq__row"><span class="ee-eq__m">\[P(x) = y_0 \cdot L_0(x) + y_1 \cdot L_1(x) + y_2 \cdot L_2(x)\]</span><span class="ee-eq__m">\[\text{com}\quad L_0(x) = \frac{(x - x_1)(x - x_2)}{(x_0 - x_1)(x_0 - x_2)}\]</span></span></span>
               <h3>Quanto erramos?</h3>
               <p>Se a função real f tem terceira derivada contínua, o erro num ponto x do intervalo é:</p>
-              <span class="ee-eq">f(x) − P(x) = f'''(ξ) / 3! · (x − x<sub>0</sub>)(x − x<sub>1</sub>)(x − x<sub>2</sub>) <small>ξ é algum ponto do intervalo. O produto cresce depressa fora dele: por isso extrapolar é arriscado.</small></span>
+              <span class="ee-eq"><span class="ee-eq__row"><span class="ee-eq__m">\[f(x) - P(x) = \frac{f'''(\xi)}{3!} \cdot (x - x_0)(x - x_1)(x - x_2)\]</span></span><small>\(\xi\) é algum ponto do intervalo. O produto cresce depressa fora dele: por isso extrapolar é arriscado.</small></span>
               <h3>Em Python</h3>
               <div class="code-win"><div class="code-bar"><i></i><i></i><i></i><span>interpolacao.py</span></div>
 <pre class="x-code has-bar" tabindex="0" role="region" aria-label="Código Python da interpolação de Lagrange"><code><span class="tk-k">def</span> <span class="tk-f">lagrange2</span>(<span class="tk-v">xs</span>, <span class="tk-v">ys</span>, <span class="tk-v">x</span>):
@@ -798,10 +797,10 @@ print(interp_quadratica([1, 2, 4], [1, 4, 16], 3))  # 9.0</code></pre>
             <h3>3. Princípio de funcionamento</h3>
             <h4>3.1 O campo magnético girante</h4>
             <p>Cada fase do estator produz um campo que pulsa no tempo, mas fica parado no espaço. Como as três bobinas estão deslocadas de 120° no espaço e as três correntes estão defasadas de 120° no tempo, a soma dos três campos tem amplitude constante (1,5 vez o pico de uma fase) e gira com velocidade uniforme. É como uma “ola” num estádio: ninguém sai do lugar, mas a onda dá a volta.</p>
-            <span class="ee-eq">B<sub>A</sub> + B<sub>B</sub> + B<sub>C</sub> = 1,5 · B<sub>máx</sub> · [cos(ωt) x̂ + sen(ωt) ŷ] <small>A resultante gira à frequência angular ω da rede.</small></span>
+            <span class="ee-eq"><span class="ee-eq__row"><span class="ee-eq__m">\[B_A + B_B + B_C = 1{,}5 \cdot B_{\text{máx}} \cdot \left[\cos(\omega t)\,\hat{x} + \operatorname{sen}(\omega t)\,\hat{y}\right]\]</span></span><small>A resultante gira à frequência angular \(\omega\) da rede.</small></span>
             <h4>3.2 Indução e força nas barras</h4>
             <p>O campo girante “varre” as barras do rotor. Pela <strong>Lei de Faraday</strong>, a variação do fluxo induz uma força eletromotriz em cada barra; como as barras estão em curto pelos anéis, circulam correntes intensas. Cada barra percorrida por corrente dentro do campo sofre a <strong>força de Lorentz</strong>, e a soma das forças vezes o raio dá o torque. Pela <strong>Lei de Lenz</strong>, o efeito se opõe à causa: o rotor é arrastado no mesmo sentido do campo, tentando diminuir a velocidade relativa.</p>
-            <span class="ee-eq">e = −dΦ/dt &nbsp;&nbsp;·&nbsp;&nbsp; F = I · L × B &nbsp;&nbsp;·&nbsp;&nbsp; T = Σ r × F</span>
+            <span class="ee-eq"><span class="ee-eq__row"><span class="ee-eq__m">\[e = -\frac{d\Phi}{dt}\]</span><span class="ee-eq__m">\[F = I \cdot L \times B\]</span><span class="ee-eq__m">\[T = \sum r \times F\]</span></span></span>
             <h4>3.3 Por que “assíncrono”?</h4>
             <p>Se o rotor alcançasse a velocidade do campo, as barras deixariam de ver variação de fluxo: sem tensão induzida, sem corrente e sem torque. Por isso o rotor sempre gira um pouco mais devagar. Essa diferença relativa é o <strong>escorregamento</strong>, e ela é o “preço” que o motor paga para produzir torque.</p>
           </div>
@@ -836,27 +835,27 @@ print(interp_quadratica([1, 2, 4], [1, 4, 16], 3))  # 9.0</code></pre>
           <div class="ee-theory prose">
             <h3>4. As equações essenciais</h3>
             <h4>4.1 Velocidade síncrona e escorregamento</h4>
-            <span class="ee-eq">n<sub>s</sub> = 120 · f / p &nbsp;&nbsp;·&nbsp;&nbsp; s = (n<sub>s</sub> − n) / n<sub>s</sub> &nbsp;&nbsp;·&nbsp;&nbsp; n = n<sub>s</sub> (1 − s) &nbsp;&nbsp;·&nbsp;&nbsp; f<sub>r</sub> = s · f <small>n em rpm, f em Hz, p = número de polos. A frequência f<sub>r</sub> das correntes do rotor é pequena em operação normal.</small></span>
+            <span class="ee-eq"><span class="ee-eq__row"><span class="ee-eq__m">\[n_s = \frac{120 \cdot f}{p}\]</span><span class="ee-eq__m">\[s = \frac{n_s - n}{n_s}\]</span><span class="ee-eq__m">\[n = n_s\,(1 - s)\]</span><span class="ee-eq__m">\[f_r = s \cdot f\]</span></span><small>\(n\) em rpm, \(f\) em Hz, \(p\) = número de polos. A frequência \(f_r\) das correntes do rotor é pequena em operação normal.</small></span>
             <div class="ee-table-wrap"><table class="ee-table"><caption>Velocidade síncrona em 60 Hz</caption>
               <thead><tr><th scope="col">Polos</th><th scope="col">2</th><th scope="col">4</th><th scope="col">6</th><th scope="col">8</th></tr></thead>
-              <tbody><tr><th scope="row">n<sub>s</sub> (rpm)</th><td>3600</td><td>1800</td><td>1200</td><td>900</td></tr>
+              <tbody><tr><th scope="row">\(n_s\) (rpm)</th><td>3600</td><td>1800</td><td>1200</td><td>900</td></tr>
               <tr><th scope="row">n típica em carga (rpm)</th><td>≈ 3500</td><td>≈ 1750</td><td>≈ 1160</td><td>≈ 870</td></tr></tbody></table></div>
             <h4>4.2 Circuito equivalente por fase</h4>
-            <p>O motor se comporta como um transformador cujo secundário (o rotor) gira. Por fase, temos a resistência R<sub>1</sub> e a reatância de dispersão X<sub>1</sub> do estator, um ramo de magnetização X<sub>m</sub> (com R<sub>c</sub> representando as perdas no ferro) e o rotor referido ao estator, com X<sub>2</sub> e uma resistência que depende do escorregamento, R<sub>2</sub>/s. O truque está em separar R<sub>2</sub>/s em duas partes:</p>
-            <span class="ee-eq">R<sub>2</sub>/s = R<sub>2</sub> + R<sub>2</sub>·(1 − s)/s <small>A primeira parte é a perda Joule real do rotor; a segunda é uma “resistência de carga” que representa a potência convertida em trabalho mecânico.</small></span>
+            <p>O motor se comporta como um transformador cujo secundário (o rotor) gira. Por fase, temos a resistência \(R_1\) e a reatância de dispersão \(X_1\) do estator, um ramo de magnetização \(X_m\) (com \(R_c\) representando as perdas no ferro) e o rotor referido ao estator, com \(X_2\) e uma resistência que depende do escorregamento, \(\frac{R_2}{s}\). O truque está em separar \(\frac{R_2}{s}\) em duas partes:</p>
+            <span class="ee-eq"><span class="ee-eq__row"><span class="ee-eq__m">\[\frac{R_2}{s} = R_2 + R_2 \cdot \frac{1 - s}{s}\]</span></span><small>A primeira parte é a perda Joule real do rotor; a segunda é uma “resistência de carga” que representa a potência convertida em trabalho mecânico.</small></span>
             <h4>4.3 Fluxo de potência</h4>
-            <span class="ee-eq">P<sub>ef</sub> = 3 · I<sub>2</sub>² · R<sub>2</sub>/s &nbsp;&nbsp;·&nbsp;&nbsp; P<sub>Cu2</sub> = s · P<sub>ef</sub> &nbsp;&nbsp;·&nbsp;&nbsp; P<sub>mec</sub> = (1 − s) · P<sub>ef</sub> <small>P<sub>ef</sub> é a potência que atravessa o entreferro. Quanto maior o escorregamento, maior a fração perdida em calor no rotor.</small></span>
+            <span class="ee-eq"><span class="ee-eq__row"><span class="ee-eq__m">\[P_{\text{ef}} = 3 \cdot I_2^{2} \cdot \frac{R_2}{s}\]</span><span class="ee-eq__m">\[P_{\text{Cu2}} = s \cdot P_{\text{ef}}\]</span><span class="ee-eq__m">\[P_{\text{mec}} = (1 - s) \cdot P_{\text{ef}}\]</span></span><small>\(P_{\text{ef}}\) é a potência que atravessa o entreferro. Quanto maior o escorregamento, maior a fração perdida em calor no rotor.</small></span>
             <h4>4.4 Torque</h4>
-            <span class="ee-eq">T = P<sub>mec</sub> / ω<sub>m</sub> = P<sub>ef</sub> / ω<sub>s</sub> &nbsp;&nbsp;·&nbsp;&nbsp; ω<sub>s</sub> = 2π · n<sub>s</sub> / 60 &nbsp;&nbsp;·&nbsp;&nbsp; T ∝ V² <small>Simplificando o estator pelo equivalente de Thévenin (V<sub>th</sub>, R<sub>th</sub>, X<sub>th</sub>): T = 3·V<sub>th</sub>²·(R<sub>2</sub>/s) / {ω<sub>s</sub>·[(R<sub>th</sub> + R<sub>2</sub>/s)² + (X<sub>th</sub> + X<sub>2</sub>)²]}.</small></span>
-            <p>O torque máximo (ou crítico) ocorre no escorregamento s<sub>Tmáx</sub> = R<sub>2</sub> / √[R<sub>th</sub>² + (X<sub>th</sub> + X<sub>2</sub>)²]. O valor do torque máximo não depende de R<sub>2</sub>, mas sua posição sim: rotores com barras mais resistivas têm torque máximo em escorregamentos maiores e, por isso, maior torque de partida. Uma aproximação muito usada é a fórmula de Kloss:</p>
-            <span class="ee-eq">T / T<sub>máx</sub> ≈ 2 / (s / s<sub>Tmáx</sub> + s<sub>Tmáx</sub> / s)</span>
+            <span class="ee-eq"><span class="ee-eq__row"><span class="ee-eq__m">\[T = \frac{P_{\text{mec}}}{\omega_m} = \frac{P_{\text{ef}}}{\omega_s}\]</span><span class="ee-eq__m">\[\omega_s = \frac{2\pi \cdot n_s}{60}\]</span><span class="ee-eq__m">\[T \propto V^{2}\]</span></span><small>Simplificando o estator pelo equivalente de Thévenin (\(V_{\text{th}}\), \(R_{\text{th}}\), \(X_{\text{th}}\)):<span class="ee-eq__m">\[T = \frac{3 \cdot V_{\text{th}}^{2} \cdot \dfrac{R_2}{s}}{\omega_s \cdot \left[\left(R_{\text{th}} + \dfrac{R_2}{s}\right)^{2} + \left(X_{\text{th}} + X_2\right)^{2}\right]}\]</span></small></span>
+            <p>O torque máximo (ou crítico) ocorre no escorregamento \(s_{T\text{máx}} = \dfrac{R_2}{\sqrt{R_{\text{th}}^{2} + (X_{\text{th}} + X_2)^{2}}}\). O valor do torque máximo não depende de \(R_2\), mas sua posição sim: rotores com barras mais resistivas têm torque máximo em escorregamentos maiores e, por isso, maior torque de partida. Uma aproximação muito usada é a fórmula de Kloss:</p>
+            <span class="ee-eq"><span class="ee-eq__row"><span class="ee-eq__m">\[\frac{T}{T_{\text{máx}}} \approx \frac{2}{\dfrac{s}{s_{T\text{máx}}} + \dfrac{s_{T\text{máx}}}{s}}\]</span></span></span>
             <div class="ee-ex">
               <p>Exemplo resolvido</p>
-              <p>Motor de 4 polos, 60 Hz, girando a 1746 rpm e entregando 7,5 kW. Velocidade síncrona: n<sub>s</sub> = 120·60/4 = 1800 rpm. Escorregamento: s = (1800 − 1746)/1800 = 0,03 (3%). Frequência no rotor: 0,03·60 = 1,8 Hz. Velocidade angular: ω<sub>m</sub> = 2π·1746/60 ≈ 182,8 rad/s. Torque no eixo: T = 7500/182,8 ≈ 41 N·m.</p>
+              <p>Motor de 4 polos, 60 Hz, girando a 1746 rpm e entregando 7,5 kW. Velocidade síncrona: \(n_s = \frac{120 \cdot 60}{4} = 1800\,\text{rpm}\). Escorregamento: \(s = \frac{1800 - 1746}{1800} = 0{,}03\) (3%). Frequência no rotor: \(0{,}03 \cdot 60 = 1{,}8\,\text{Hz}\). Velocidade angular: \(\omega_m = \frac{2\pi \cdot 1746}{60} \approx 182{,}8\,\text{rad/s}\). Torque no eixo: \(T = \frac{7500}{182{,}8} \approx 41\,\text{N} \cdot \text{m}\).</p>
             </div>
 
             <h3>5. Curva torque × velocidade</h3>
-            <p>Da partida (n = 0, s = 1) até a velocidade síncrona (s = 0), o torque passa por três pontos importantes: o <strong>torque de partida</strong>, que precisa vencer a inércia e o atrito da carga parada; o <strong>torque máximo</strong>, limite antes de o motor “desabar”; e o <strong>ponto nominal</strong>, na região quase reta perto de n<sub>s</sub>, onde o motor trabalha de forma estável. A ABNT NBR 17094-1 classifica os motores em categorias conforme essa curva: N (torque de partida normal, uso geral), H (torque de partida alto, cargas pesadas na partida) e D (alto escorregamento, cargas de impacto como prensas).</p>
+            <p>Da partida (\(n = 0\), \(s = 1\)) até a velocidade síncrona (\(s = 0\)), o torque passa por três pontos importantes: o <strong>torque de partida</strong>, que precisa vencer a inércia e o atrito da carga parada; o <strong>torque máximo</strong>, limite antes de o motor “desabar”; e o <strong>ponto nominal</strong>, na região quase reta perto de \(n_s\), onde o motor trabalha de forma estável. A ABNT NBR 17094-1 classifica os motores em categorias conforme essa curva: N (torque de partida normal, uso geral), H (torque de partida alto, cargas pesadas na partida) e D (alto escorregamento, cargas de impacto como prensas).</p>
           </div>
 
           <div class="ee-lab" id="mt-lab">
@@ -885,31 +884,31 @@ print(interp_quadratica([1, 2, 4], [1, 4, 16], 3))  # 9.0</code></pre>
                 <circle id="mt-dot" r="6" cx="300" cy="100" fill="#0b0d14" stroke="#f3d27a" stroke-width="2.4"/>
               </svg>
             </div>
-            <p class="ee-note">Modelo didático pela fórmula de Kloss, que despreza a resistência do estator. Em rotores reais o torque de partida costuma ser maior que o previsto aqui, por causa do efeito pelicular nas barras profundas (a resistência do rotor aumenta com a frequência f<sub>r</sub>, que é alta na partida). Os valores reais vêm do catálogo do fabricante e dos ensaios previstos na NBR 17094-3.</p>
+            <p class="ee-note">Modelo didático pela fórmula de Kloss, que despreza a resistência do estator. Em rotores reais o torque de partida costuma ser maior que o previsto aqui, por causa do efeito pelicular nas barras profundas (a resistência do rotor aumenta com a frequência \(f_r\), que é alta na partida). Os valores reais vêm do catálogo do fabricante e dos ensaios previstos na NBR 17094-3.</p>
           </div>
 
           <div class="ee-theory prose">
             <h3>6. Energia, perdas e termodinâmica do motor</h3>
             <p>Pela <strong>1ª lei da termodinâmica</strong>, a energia elétrica que entra é igual à energia mecânica entregue no eixo mais o calor gerado. Nenhum motor real escapa da <strong>2ª lei</strong>: atrito, histerese e efeito Joule são processos irreversíveis que geram entropia, e toda energia perdida vira calor que precisa sair da máquina.</p>
-            <span class="ee-eq">P<sub>entrada</sub> = √3 · V<sub>L</sub> · I<sub>L</sub> · cos φ &nbsp;&nbsp;·&nbsp;&nbsp; P<sub>entrada</sub> = P<sub>saída</sub> + Σ perdas &nbsp;&nbsp;·&nbsp;&nbsp; η = P<sub>saída</sub> / P<sub>entrada</sub></span>
+            <span class="ee-eq"><span class="ee-eq__row"><span class="ee-eq__m">\[P_{\text{entrada}} = \sqrt{3} \cdot V_L \cdot I_L \cdot \cos\varphi\]</span><span class="ee-eq__m">\[P_{\text{entrada}} = P_{\text{saída}} + \sum \text{perdas}\]</span><span class="ee-eq__m">\[\eta = \frac{P_{\text{saída}}}{P_{\text{entrada}}}\]</span></span></span>
             <div class="ee-table-wrap"><table class="ee-table"><caption>Onde a energia se perde</caption>
               <thead><tr><th scope="col">Perda</th><th scope="col">Origem física</th><th scope="col">Depende de</th></tr></thead>
               <tbody>
-                <tr><td>Joule no estator</td><td>Resistência do cobre das bobinas (3·I<sub>1</sub>²·R<sub>1</sub>)</td><td>Carga (∝ I²) e temperatura</td></tr>
-                <tr><td>Joule no rotor</td><td>Correntes nas barras (s·P<sub>ef</sub>)</td><td>Escorregamento</td></tr>
+                <tr><td>Joule no estator</td><td>Resistência do cobre das bobinas (\(3 \cdot I_1^{2} \cdot R_1\))</td><td>Carga (\(\propto I^{2}\)) e temperatura</td></tr>
+                <tr><td>Joule no rotor</td><td>Correntes nas barras (\(s \cdot P_{\text{ef}}\))</td><td>Escorregamento</td></tr>
                 <tr><td>No ferro</td><td>Histerese (reorientação dos domínios magnéticos) e correntes de Foucault no núcleo</td><td>Tensão e frequência; quase constante</td></tr>
                 <tr><td>Mecânicas</td><td>Atrito nos rolamentos e ventilação</td><td>Velocidade</td></tr>
                 <tr><td>Adicionais</td><td>Harmônicos e fluxos de dispersão</td><td>Carga e projeto</td></tr>
               </tbody></table></div>
             <h4>6.1 Como o calor sai</h4>
-            <p>O calor gerado no cobre atravessa o isolamento e o ferro por <strong>condução</strong> até a carcaça; das aletas, é levado pelo ar soprado pelo ventilador por <strong>convecção forçada</strong>; uma parcela menor sai por <strong>radiação</strong>. Como num circuito elétrico, cada caminho tem uma “resistência térmica”: a elevação de temperatura é aproximadamente as perdas vezes a resistência térmica total, ΔT ≈ P<sub>perdas</sub> · R<sub>th</sub>.</p>
+            <p>O calor gerado no cobre atravessa o isolamento e o ferro por <strong>condução</strong> até a carcaça; das aletas, é levado pelo ar soprado pelo ventilador por <strong>convecção forçada</strong>; uma parcela menor sai por <strong>radiação</strong>. Como num circuito elétrico, cada caminho tem uma “resistência térmica”: a elevação de temperatura é aproximadamente as perdas vezes a resistência térmica total, \(\Delta T \approx P_{\text{perdas}} \cdot R_{\text{th}}\).</p>
             <h4>6.2 O motor esquenta como um capacitor carrega</h4>
-            <p>Somando a capacidade térmica da massa do motor (C<sub>th</sub>), o balanço de energia dá uma equação idêntica à do circuito RC: perdas = C<sub>th</sub>·dθ/dt + θ/R<sub>th</sub>. A solução é a mesma exponencial, com constante térmica de tempo τ<sub>th</sub> = R<sub>th</sub>·C<sub>th</sub>, que em motores vai de minutos a horas.</p>
-            <span class="ee-eq">θ(t) = θ<sub>amb</sub> + ΔT<sub>final</sub> · (1 − e<sup>−t/τth</sup>)</span>
+            <p>Somando a capacidade térmica da massa do motor (\(C_{\text{th}}\)), o balanço de energia dá uma equação idêntica à do circuito RC: \(\text{perdas} = C_{\text{th}} \cdot \frac{d\theta}{dt} + \frac{\theta}{R_{\text{th}}}\). A solução é a mesma exponencial, com constante térmica de tempo \(\tau_{\text{th}} = R_{\text{th}} \cdot C_{\text{th}}\), que em motores vai de minutos a horas.</p>
+            <span class="ee-eq"><span class="ee-eq__row"><span class="ee-eq__m">\[\theta(t) = \theta_{\text{amb}} + \Delta T_{\text{final}} \cdot \left(1 - e^{-t/\tau_{\text{th}}}\right)\]</span></span></span>
             <h4>6.3 Classes de isolamento e vida útil</h4>
             <p>O ponto fraco térmico do motor é o verniz e o esmalte que isolam as bobinas. As classes térmicas (IEC 60085, adotadas na NBR 17094-1) definem a temperatura máxima do ponto mais quente: <strong>A 105 °C, E 120 °C, B 130 °C, F 155 °C e H 180 °C</strong>. O envelhecimento do isolamento é uma reação química que segue a lei de Arrhenius; na prática, vale a regra de que cada cerca de 10 °C acima do limite reduz a vida do isolamento pela metade. Por isso motores sobrecarregados, mal ventilados ou alimentados com tensão desequilibrada queimam antes do tempo.</p>
             <h4>6.4 Medindo a temperatura pela resistência</h4>
-            <p>A resistência do cobre cresce com a temperatura: R<sub>T</sub> = R<sub>0</sub>·[1 + α(T − T<sub>0</sub>)], com α ≈ 0,00393 /°C a 20 °C. Medindo a resistência do enrolamento a frio e logo após desligar o motor quente, calcula-se a elevação média de temperatura das bobinas. Esse é o método da variação da resistência, usado nos ensaios de elevação de temperatura.</p>
+            <p>A resistência do cobre cresce com a temperatura: \(R_T = R_0 \cdot [1 + \alpha\,(T - T_0)]\), com \(\alpha \approx 0{,}00393\,/^{\circ}\text{C}\) a 20 °C. Medindo a resistência do enrolamento a frio e logo após desligar o motor quente, calcula-se a elevação média de temperatura das bobinas. Esse é o método da variação da resistência, usado nos ensaios de elevação de temperatura.</p>
             <h4>6.5 Rendimento</h4>
             <p>As classes de rendimento IE1 (padrão), IE2 (alto), IE3 (premium) e IE4 (super premium) são definidas pela IEC 60034-30-1. No Brasil, o rendimento mínimo dos motores trifásicos com rotor gaiola é fixado por regulamentação federal e verificado pelo Inmetro. Como um motor pode consumir em energia, ao longo da vida, muitas vezes o seu preço de compra, cada ponto percentual de rendimento conta.</p>
           </div>
@@ -920,7 +919,7 @@ print(interp_quadratica([1, 2, 4], [1, 4, 16], 3))  # 9.0</code></pre>
               <div>
                 <div class="ee-field"><label for="th-c">Carga no eixo <output id="th-c-o" for="th-c">100%</output></label><input type="range" id="th-c" min="0" max="130" step="5" value="100" /></div>
                 <div class="ee-field"><label for="th-amb">Temperatura ambiente <output id="th-amb-o" for="th-amb">40 °C</output></label><input type="range" id="th-amb" min="0" max="60" step="1" value="40" /></div>
-                <div class="ee-field"><label for="th-tau"><span>Constante térmica τ<sub>th</sub></span> <output id="th-tau-o" for="th-tau">30 min</output></label><input type="range" id="th-tau" min="5" max="120" step="5" value="30" /></div>
+                <div class="ee-field"><label for="th-tau"><span>Constante térmica \(\tau_{\text{th}}\)</span> <output id="th-tau-o" for="th-tau">30 min</output></label><input type="range" id="th-tau" min="5" max="120" step="5" value="30" /></div>
                 <div class="ee-field"><label for="th-cls">Classe de isolamento</label><select id="th-cls"><option value="130">B (130 °C)</option><option value="155" selected>F (155 °C)</option><option value="180">H (180 °C)</option></select></div>
                 <div class="ee-out" aria-live="polite">
                   <div><b id="th-tf">—</b><span>Temperatura final</span></div>
@@ -944,10 +943,10 @@ print(interp_quadratica([1, 2, 4], [1, 4, 16], 3))  # 9.0</code></pre>
             <p>Parado, o motor é como um transformador com o secundário em curto: na partida direta a corrente chega a algo como 6 a 8 vezes a nominal. Para não derrubar a tensão da instalação, usam-se métodos de partida:</p>
             <ul>
               <li><strong>Partida direta:</strong> simples e com torque máximo de partida; indicada para motores pequenos.</li>
-              <li><strong>Estrela-triângulo:</strong> parte ligado em estrela (cada bobina recebe V<sub>L</sub>/√3) e comuta para triângulo; corrente e torque de partida caem para cerca de 1/3. Exige motor com seis terminais e carga leve na partida.</li>
+              <li><strong>Estrela-triângulo:</strong> parte ligado em estrela (cada bobina recebe \(\frac{V_L}{\sqrt{3}}\)) e comuta para triângulo; corrente e torque de partida caem para cerca de \(\frac{1}{3}\). Exige motor com seis terminais e carga leve na partida.</li>
               <li><strong>Chave compensadora:</strong> autotransformador com derivações (por exemplo 65% e 80%) que reduz a tensão na partida.</li>
               <li><strong>Soft-starter:</strong> tiristores aumentam a tensão gradualmente, com aceleração suave.</li>
-              <li><strong>Inversor de frequência:</strong> retifica a rede, filtra num barramento CC e recria uma tensão trifásica por PWM com frequência ajustável. Mantendo V/f aproximadamente constante, o fluxo se mantém e a velocidade síncrona passa a ser controlada (n<sub>s</sub> = 120f/p). É aqui que o motor encontra a eletrônica de potência do próximo módulo.</li>
+              <li><strong>Inversor de frequência:</strong> retifica a rede, filtra num barramento CC e recria uma tensão trifásica por PWM com frequência ajustável. Mantendo \(\frac{V}{f}\) aproximadamente constante, o fluxo se mantém e a velocidade síncrona passa a ser controlada (\(n_s = \frac{120 f}{p}\)). É aqui que o motor encontra a eletrônica de potência do próximo módulo.</li>
             </ul>
             <p>Para inverter o sentido de rotação basta trocar duas fases quaisquer: a sequência de fases se inverte e o campo passa a girar ao contrário.</p>
 
@@ -963,7 +962,7 @@ print(interp_quadratica([1, 2, 4], [1, 4, 16], 3))  # 9.0</code></pre>
                 <tr><td>FS</td><td>Fator de serviço: sobrecarga contínua admissível (1,15 = 15%).</td></tr>
                 <tr><td>Isol.</td><td>Classe térmica do isolamento (B, F, H).</td></tr>
                 <tr><td>IP</td><td>Grau de proteção contra sólidos e água (ex.: IP55).</td></tr>
-                <tr><td>η e cos φ</td><td>Rendimento e fator de potência em carga nominal.</td></tr>
+                <tr><td>\(\eta\) e \(\cos\varphi\)</td><td>Rendimento e fator de potência em carga nominal.</td></tr>
                 <tr><td>Cat.</td><td>Categoria de conjugado (N, H ou D).</td></tr>
               </tbody></table></div>
           </div>
@@ -1000,7 +999,7 @@ print(interp_quadratica([1, 2, 4], [1, 4, 16], 3))  # 9.0</code></pre>
                 <tr><td>Cicloconversor / gradador</td><td>CA → CA</td><td>Soft-starter, dimmer</td></tr>
               </tbody></table></div>
             <h3>PWM em uma linha</h3>
-            <p>Na modulação por largura de pulso, a saída alterna entre 0 e V<sub>cc</sub> numa frequência alta; o valor médio é a razão cíclica D vezes a tensão: V<sub>méd</sub> = D·V<sub>cc</sub>. Num inversor, D varia senoidalmente e a indutância do motor filtra os pulsos, de modo que a corrente fica quase senoidal. No conversor buck ideal, vale V<sub>o</sub> = D·V<sub>i</sub>; no boost, V<sub>o</sub> = V<sub>i</sub>/(1 − D).</p>
+            <p>Na modulação por largura de pulso, a saída alterna entre 0 e \(V_{\text{cc}}\) numa frequência alta; o valor médio é a razão cíclica \(D\) vezes a tensão: \(V_{\text{méd}} = D \cdot V_{\text{cc}}\). Num inversor, \(D\) varia senoidalmente e a indutância do motor filtra os pulsos, de modo que a corrente fica quase senoidal. No conversor buck ideal, vale \(V_o = D \cdot V_i\); no boost, \(V_o = \frac{V_i}{1 - D}\).</p>
             <h3>Por que simular</h3>
             <p>Simuladores como o PSIM resolvem as equações do circuito passo a passo no tempo, mostrando picos de corrente, ondulação e a resposta dinâmica de um motor antes de montar qualquer coisa. A primeira imagem mostra a potência simulada no PSIM: ela sobe, ultrapassa um pouco o valor final e se estabiliza em poucos décimos de segundo, a resposta típica de um sistema de segunda ordem amortecido. O segundo gráfico mostra o desempenho de um motor de indução em função da potência de saída.</p>
           </div>
@@ -1170,11 +1169,11 @@ print(interp_quadratica([1, 2, 4], [1, 4, 16], 3))  # 9.0</code></pre>
             <summary>Os cálculos por trás dos projetos</summary>
             <div class="ee-more__in ee-theory">
               <h3>Resistor do LED</h3>
-              <p>O LED é um diodo: depois que conduz, a tensão nele fica quase constante (V<sub>f</sub>, cerca de 2 V no vermelho). O resistor em série limita a corrente. Pela LKT e pela Lei de Ohm:</p>
-              <span class="ee-eq">R = (V<sub>cc</sub> − V<sub>f</sub>) / I = (5 − 2) / 0,020 = 150 Ω <small>Usa-se o valor comercial logo acima, 220 Ω, que deixa a corrente em cerca de 14 mA, segura para o LED e para o pino do Arduino.</small></span>
+              <p>O LED é um diodo: depois que conduz, a tensão nele fica quase constante (\(V_f\), cerca de 2 V no vermelho). O resistor em série limita a corrente. Pela LKT e pela Lei de Ohm:</p>
+              <span class="ee-eq"><span class="ee-eq__row"><span class="ee-eq__m">\[R = \frac{V_{\text{cc}} - V_f}{I} = \frac{5 - 2}{0{,}020} = 150\,\Omega\]</span></span><small>Usa-se o valor comercial logo acima, 220 Ω, que deixa a corrente em cerca de 14 mA, segura para o LED e para o pino do Arduino.</small></span>
               <h3>Sensor ultrassônico HC-SR04</h3>
               <p>O sensor emite um pulso de 40 kHz e mede quanto tempo o eco leva para voltar. Como o som vai e volta, a distância é metade do caminho percorrido. A velocidade do som no ar depende da temperatura (cerca de 331 + 0,6·T m/s, com T em °C):</p>
-              <span class="ee-eq">d = v · t / 2 &nbsp;&nbsp;·&nbsp;&nbsp; v ≈ 343 m/s a 20 °C &nbsp;&nbsp;·&nbsp;&nbsp; d (cm) ≈ t (µs) / 58</span>
+              <span class="ee-eq"><span class="ee-eq__row"><span class="ee-eq__m">\[d = \frac{v \cdot t}{2}\]</span><span class="ee-eq__m">\[v \approx 343\,\text{m/s a } 20\,^{\circ}\text{C}\]</span><span class="ee-eq__m">\[d\,(\text{cm}) \approx \frac{t\,(\mu\text{s})}{58}\]</span></span></span>
               <h3>A lógica do semáforo</h3>
               <p>O programa é uma máquina de estados: verde → amarelo → vermelho → verde, cada estado com seu tempo. Trocar delay() por millis() deixa o Arduino livre para ler sensores enquanto espera, uma boa evolução do projeto.</p>
             </div>
@@ -1444,7 +1443,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')m.classList.
           ds[0].data = []; ds[1].data = [];
           ds[2].data = [{ x: S.tau, y: 0 }, { x: S.tau, y: S.top }];
           ds[3].data = [{ x: 5 * S.tau, y: 0 }, { x: 5 * S.tau, y: S.top }];
-          $("rc-cap").textContent = "Tensão em V (eixo esquerdo), corrente em mA (eixo direito); tracejados em τ = " + fmtT(S.tau) + " e 5τ = " + fmtT(5 * S.tau);
+          $("rc-cap").textContent = "Tensão em V (eixo esquerdo), corrente em mA (eixo direito); tracejados em \\(\\tau = \\text{" + fmtT(S.tau) + "}\\) e \\(5\\tau = \\text{" + fmtT(5 * S.tau) + "}\\)";
           S.t = 0; S.acc = 0;
           if (S.mode !== "idle") pushPoint();
           chart.update("none");
@@ -1622,6 +1621,10 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')m.classList.
           return { a: a, b: b, c: c };
         }
         function sgn(v) { return (v < 0 ? " − " : " + ") + nf(Math.abs(v), 2); }
+        /* versão em TeX (KaTeX): vírgula decimal sem espaço e separador de milhar fino */
+        function texNum(s) { return s.replace(/\./g, "\\,").replace(/,/g, "{,}").replace(/^-/, "-"); }
+        function sgnTex(v) { var a = nf(Math.abs(v), 2); return (v < 0 && a !== nf(0, 2) ? " - " : " + ") + texNum(a); }
+        var eqFala = "";
         function ipDraw() {
           var q = coeffs(), d = "";
           for (var s = 0; s <= 150; s++) {
@@ -1639,7 +1642,8 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')m.classList.
           $("ip-a").textContent = nf(q.a, 2);
           $("ip-b").textContent = nf(q.b, 2);
           $("ip-c").textContent = nf(q.c, 2);
-          $("ip-eq").textContent = "P(x) = " + nf(q.a, 2) + "x²" + sgn(q.b) + "x" + sgn(q.c);
+          eqFala = "P(x) = " + nf(q.a, 2) + "x²" + sgn(q.b) + "x" + sgn(q.c);
+          $("ip-eq").textContent = "\\(P(x) = " + texNum(nf(q.a, 2)) + "x^{2}" + sgnTex(q.b) + "x" + sgnTex(q.c) + "\\)";
           if (probeX !== null) {
             var py = q.a * probeX * probeX + q.b * probeX + q.c, inY = py >= YMIN && py <= YMAX;
             $("ip-probe").style.display = "";
@@ -1694,7 +1698,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')m.classList.
           function anunciar() {
             clearTimeout(aviso);
             aviso = setTimeout(function () {
-              var msg = $("ip-eq").textContent + (probeX !== null ? ". " + $("ip-px-label").textContent + " = " + $("ip-px").textContent : "");
+              var msg = eqFala + (probeX !== null ? ". " + $("ip-px-label").textContent + " = " + $("ip-px").textContent : "");
               if (window.EEA11y) EEA11y.anunciar(msg);
             }, 700);
           }
@@ -1766,7 +1770,7 @@ rs();addEventListener('resize',rs);f();})();
 <script>
 /* Flash cards do circuito RC. Cada cartão tem um botão "toque para virar" (teclado e leitor de tela);
    o lado que não está à mostra fica inerte, e o foco passa para o botão do outro lado. */
-(function(){var Q=['Em t = τ, quanto o capacitor já carregou?','Quando o capacitor é considerado carregado?','Como a tensão cai na descarga?','Quanto vale τ com R = 10 kΩ e C = 100 µF?'];
+(function(){var Q=['Em \\(t = \\tau\\), quanto o capacitor já carregou?','Quando o capacitor é considerado carregado?','Como a tensão cai na descarga?','Quanto vale \\(\\tau\\) com \\(R = 10\\,\\text{k}\\Omega\\) e \\(C = 100\\,\\mu\\text{F}\\)?'];
 [].slice.call(document.querySelectorAll('.steps .step')).forEach(function(s,i){var intro=s.querySelector('.step__intro'),body=s.children[1];if(!intro||!body)return;
 var num=(intro.querySelector('.step__num')||{}).textContent||'',eb=(intro.querySelector('.step__eyebrow')||{}).textContent||'';var q=Q[i]||(body.querySelector('h3')||{}).textContent;
 s.classList.add('flash');s.setAttribute('aria-label','Flash card '+num);
@@ -1858,7 +1862,7 @@ function tick(){if(parado())return fixo();i++;live.textContent=txt.slice(0,i);if
 function apaga(){if(parado())return fixo();i--;live.textContent=txt.slice(0,i);if(i>0)t=setTimeout(apaga,12);else t=setTimeout(tick,900)}
 document.addEventListener('ee:movimento',function(){if(parado())fixo();else{clearTimeout(t);p.classList.remove('done');i=txt.length;t=setTimeout(apaga,1500)}});
 if(parado())fixo();else t=setTimeout(tick,600)})();</script>
-<script src="estudo.js?v=3" defer></script><script src="three.min.js" defer></script><script src="motor3d.js?v=1" defer></script><script src="cosmos.js?v=7" defer></script><script src="extras.js?v=3" defer></script>
+<script src="katex/katex.min.js?v=0.16.47" defer></script><script src="katex/auto-render.min.js?v=0.16.47" defer></script><script src="matematica.js?v=1" defer></script><script src="estudo.js?v=4" defer></script><script src="three.min.js" defer></script><script src="motor3d.js?v=1" defer></script><script src="cosmos.js?v=7" defer></script><script src="extras.js?v=3" defer></script>
 <!-- VLibras: tradução do conteúdo para Libras (widget oficial gov.br) -->
 <div vw class="enabled">
   <div vw-access-button class="active"></div>

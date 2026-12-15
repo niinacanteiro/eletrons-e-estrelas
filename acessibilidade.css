@@ -352,7 +352,7 @@ html.a11y-contraste .x-svg { border: 2px solid #fff !important; }
 
 /* Fonte amigável para dislexia (Atkinson Hyperlegible, com alternativas do sistema) */
 html.a11y-dislexia body,
-html.a11y-dislexia body *:not(:is(pre, code, pre *, code *, .x-eq__line, .x-eq__line *, svg, svg *)) {
+html.a11y-dislexia body *:not(:is(pre, code, pre *, code *, .katex, .katex *, svg, svg *)) {
   font-family: "Atkinson Hyperlegible", Verdana, Tahoma, "Segoe UI", system-ui, sans-serif !important;
 }
 html.a11y-dislexia body :where(p, li, a, span, label, h1, h2, h3, button, figcaption, summary) {
@@ -360,6 +360,14 @@ html.a11y-dislexia body :where(p, li, a, span, label, h1, h2, h3, button, figcap
   word-spacing: .1em !important;
 }
 html.a11y-dislexia h1, html.a11y-dislexia h2 { font-weight: 400 !important; }
+/* Fórmulas (KaTeX) mantêm a fonte e o espaçamento matemáticos: sem isso, índices e frações se desalinham */
+html.a11y-dislexia body .katex, html.a11y-dislexia body .katex *:not(.smash),
+html.a11y-espaco body .katex, html.a11y-espaco body .katex *:not(.smash) {
+  line-height: 1.2 !important;
+  letter-spacing: normal !important;
+  word-spacing: normal !important;
+}
+html.a11y-dislexia body .katex .smash, html.a11y-espaco body .katex .smash { line-height: 0 !important; }
 
 /* Sublinhar todos os links */
 html.a11y-sublinhar a:not(.a11y-pular) {
